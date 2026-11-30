@@ -1,0 +1,19 @@
+# Manish Agrawal
+
+> Senior Mobile & Software Developer with 7 years of experience: native Android (Kotlin, Jetpack Compose), cross-platform (Ionic, React Native, Flutter, Kotlin Multiplatform) and full-stack web (Next.js, React, Hono, PostgreSQL). Builder of SnookBill and MyRentLoop. Open to opportunities.
+
+## Links
+- [Portfolio](https://www.manishagrawal.com.np/): experience, skills, projects, education, contact
+- [Résumé (PDF)](https://www.manishagrawal.com.np/assets/Manish-Agrawal-Resume.pdf)
+- [GitHub](https://github.com/manish-brt)
+- [LinkedIn](https://www.linkedin.com/in/manish-agrawal/)
+- [Stack Overflow](https://stackoverflow.com/users/12272522/manish)
+
+## Products
+- [SnookBill](https://snookbill.com): billing and club management for snooker and pool clubs, gaming zones and futsal courts in Nepal and India (Next.js, React, PostgreSQL, PWA)
+- [MyRentLoop](https://myrentloop.com): rent, meter and bill manager for landlords in Nepal, with owner and tenant apps (React, Hono, PostgreSQL, offline-first PWA)
+
+## Selected client work
+- Saral App (Android, Kotlin): 10L+ downloads, 10K+ daily active users
+- Plastic Bank (Ionic React + Capacitor, Android and iOS): 10K+ Android downloads
+- DoctorHippo, Univox Community, Let's Laundry, Carzeva, Pashuchikitsa, Celebrity App, Spark Educorp, LeaseKey
