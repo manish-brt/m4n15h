@@ -295,8 +295,8 @@
     }, { passive: true });
   }
 
-  /* ---------- privacy-friendly analytics (Vercel Web Analytics, cookie-free; Vercel host only) ---------- */
-  if (/\.vercel\.app$/.test(location.hostname)) {
+  /* ---------- privacy-friendly analytics (Vercel Web Analytics, cookie-free; only on the Vercel-served hosts) ---------- */
+  if (/(^|\.)manishagrawal\.com\.np$|\.vercel\.app$/.test(location.hostname)) {
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
     const sc = document.createElement('script'); sc.src = '/_vercel/insights/script.js'; sc.defer = true;
     document.head.appendChild(sc);
