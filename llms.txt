@@ -17,3 +17,6 @@
 - Saral App (Android, Kotlin): 10L+ downloads, 10K+ daily active users
 - Plastic Bank (Ionic React + Capacitor, Android and iOS): 10K+ Android downloads
 - DoctorHippo, Univox Community, Let's Laundry, Carzeva, Pashuchikitsa, Celebrity App, Spark Educorp, LeaseKey
+
+## Writing
+- [Connect a .com.np domain to Vercel with Cloudflare DNS (2026)](https://www.manishagrawal.com.np/blog/com-np-domain-vercel-cloudflare/): register.com.np nameservers, current Vercel DNS records kept DNS-only, www primary with 308 apex redirect, SSL checks, null SPF/DMARC, Google Search Console, Bing Webmaster Tools, Vercel Web Analytics

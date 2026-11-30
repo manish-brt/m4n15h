@@ -1,0 +1,323 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>Connect a .com.np Domain to Vercel with Cloudflare DNS (2026 Guide) · Manish Agrawal</title>
+  <meta name="description" content="Step-by-step 2026 guide to pointing a free .com.np domain at Vercel using Cloudflare DNS: register.com.np nameservers, exact records, www vs apex, SSL, redirect loops, Search Console, Bing and analytics." />
+  <meta name="author" content="Manish Agrawal" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <meta name="theme-color" content="#f3f4f7" />
+  <link rel="canonical" href="https://www.manishagrawal.com.np/blog/com-np-domain-vercel-cloudflare/" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Manish Agrawal" />
+  <meta property="og:title" content="Connect a .com.np Domain to Vercel with Cloudflare DNS (2026)" />
+  <meta property="og:description" content="The exact setup behind manishagrawal.com.np: nameservers, DNS records, SSL, redirects, Search Console, Bing and analytics, with every command to verify it." />
+  <meta property="og:url" content="https://www.manishagrawal.com.np/blog/com-np-domain-vercel-cloudflare/" />
+  <meta property="og:image" content="https://www.manishagrawal.com.np/assets/og-blog-comnp.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Connect a .com.np domain to Vercel with Cloudflare DNS" />
+  <meta property="article:published_time" content="2026-11-30T09:00:00+05:45" />
+  <meta property="article:modified_time" content="2026-11-30T09:00:00+05:45" />
+  <meta property="article:author" content="https://www.manishagrawal.com.np/" />
+  <meta property="article:section" content="Deployment" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Connect a .com.np Domain to Vercel with Cloudflare DNS (2026)" />
+  <meta name="twitter:description" content="The exact setup behind manishagrawal.com.np: nameservers, DNS records, SSL, redirects, Search Console, Bing and analytics." />
+  <meta name="twitter:image" content="https://www.manishagrawal.com.np/assets/og-blog-comnp.jpg" />
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png" />
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+  <link rel="preload" href="../../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../blog.css?v=202611301700" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BlogPosting",
+        "@id": "https://www.manishagrawal.com.np/blog/com-np-domain-vercel-cloudflare/#article",
+        "headline": "Connect a .com.np Domain to Vercel with Cloudflare DNS (2026 Guide)",
+        "description": "Step-by-step guide to pointing a free .com.np domain at Vercel using Cloudflare DNS, with exact records, SSL, redirects, Search Console, Bing and analytics.",
+        "image": "https://www.manishagrawal.com.np/assets/og-blog-comnp.jpg",
+        "datePublished": "2026-11-30T09:00:00+05:45",
+        "dateModified": "2026-11-30T09:00:00+05:45",
+        "inLanguage": "en",
+        "articleSection": "Deployment",
+        "keywords": [".com.np domain", "register.com.np", "Vercel custom domain", "Cloudflare DNS", "Nepal web hosting", "Google Search Console", "Bing Webmaster Tools"],
+        "mainEntityOfPage": "https://www.manishagrawal.com.np/blog/com-np-domain-vercel-cloudflare/",
+        "author": { "@type": "Person", "@id": "https://www.manishagrawal.com.np/#person", "name": "Manish Agrawal", "url": "https://www.manishagrawal.com.np/", "jobTitle": "Senior Mobile & Software Developer" },
+        "publisher": { "@type": "Person", "@id": "https://www.manishagrawal.com.np/#person", "name": "Manish Agrawal", "url": "https://www.manishagrawal.com.np/" }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.manishagrawal.com.np/" },
+          { "@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.manishagrawal.com.np/blog/" },
+          { "@type": "ListItem", "position": 3, "name": ".com.np to Vercel with Cloudflare DNS" }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {"@type": "Question", "name": "Is a .com.np domain free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A .com.np domain is registered free of charge through register.com.np, run by Mercantile Communications, the .np registry. Applications are reviewed by hand before approval."}},
+          {"@type": "Question", "name": "Which Vercel DNS values should I use, 76.76.21.21 or 216.198.79.1?", "acceptedAnswer": {"@type": "Answer", "text": "Use exactly what your Vercel project's Domains page shows. New projects show the 216.198.79.x range and per-project CNAMEs; 76.76.21.21 comes from older guides."}},
+          {"@type": "Question", "name": "How do I add a subdomain like app.example.com.np?", "acceptedAnswer": {"@type": "Answer", "text": "Add it in the Vercel project, then create the CNAME Vercel shows in Cloudflare, set to DNS only. It usually verifies within minutes."}},
+          {"@type": "Question", "name": "Will moving from vercel.app hurt my SEO?", "acceptedAnswer": {"@type": "Answer", "text": "No, as long as you use a 308 redirect and update your canonical URLs. The redirect passes the old URL's ranking to the new address."}}
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#content">Skip to content</a>
+
+  <header class="top">
+    <a class="brand" href="../../" aria-label="Manish Agrawal, home">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12"/><path d="M9 28V12l5.5 9L20 12v16M23 28l5-16 5 16M25 23h6"/></svg>
+      <span><b>Manish Agrawal</b><small class="mono">Senior Mobile &amp; Software Developer</small></span>
+    </a>
+    <nav aria-label="Site">
+      <a class="pill mono" href="../">Blog</a>
+      <a class="pill mono" href="../../#work">Work</a>
+    </nav>
+  </header>
+
+  <main id="content">
+    <article class="layout">
+      <header class="hero">
+        <nav class="crumbs mono" aria-label="Breadcrumb"><a href="../../">Home</a><span aria-hidden="true">/</span><a href="../">Blog</a><span aria-hidden="true">/</span><span>Deployment</span></nav>
+        <h1>Connect a <em>.com.np</em> domain to Vercel with Cloudflare DNS</h1>
+        <p class="dek">The exact setup running this site: register.com.np nameservers, the DNS records Vercel shows in 2026, SSL, redirects, and getting indexed by Google and Bing. Every step comes with a command to check it.</p>
+        <div class="meta mono">
+          <span>By <b>Manish Agrawal</b></span>
+          <time datetime="2026-11-30">30 Nov 2026</time>
+          <span>8 min read</span>
+        </div>
+        <ul class="tags mono" aria-label="Topics">
+          <li>.com.np</li><li>Vercel</li><li>Cloudflare</li><li>DNS</li><li>SEO</li>
+        </ul>
+      </header>
+
+      <nav class="toc" aria-label="Contents">
+        <span class="mono">Contents</span>
+        <ol>
+          <li><a href="#before">Before you start</a></li>
+          <li><a href="#cloudflare">Add the domain to Cloudflare</a></li>
+          <li><a href="#nameservers">Set nameservers on register.com.np</a></li>
+          <li><a href="#vercel">Add the domain in Vercel</a></li>
+          <li><a href="#records">Create the DNS records</a></li>
+          <li><a href="#proxy">Grey cloud, not orange</a></li>
+          <li><a href="#verify">Verify from the terminal</a></li>
+          <li><a href="#email">Block email spoofing</a></li>
+          <li><a href="#seo">Canonical URLs, Google and Bing</a></li>
+          <li><a href="#errors">Common errors</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#checklist">Checklist</a></li>
+        </ol>
+      </nav>
+
+      <div class="post">
+        <section class="tldr" aria-label="Summary">
+          <span class="mono">The short version</span>
+          <ul>
+            <li>Add the domain to <strong>Cloudflare (Free)</strong>, then enter its two nameservers on <strong>register.com.np</strong>.</li>
+            <li>Add <strong>both</strong> <code>www</code> and the apex to Vercel. Make <code>www</code> primary, and have the apex 308-redirect to it.</li>
+            <li>In Cloudflare, create <strong>exactly</strong> the records Vercel shows, all set to <strong>DNS only</strong> (grey cloud). Vercel then issues the SSL certificate.</li>
+            <li>Update canonical URLs and the sitemap, verify the domain in Search Console with a TXT record, and import it into Bing.</li>
+          </ul>
+        </section>
+
+        <p>I moved this portfolio from a <code>vercel.app</code> address to <strong>www.manishagrawal.com.np</strong>. Most guides still list Vercel's old IP, or stop once the page loads and skip the parts that get you found. This one covers the whole job, in order.</p>
+
+        <h2 id="before"><span class="n">01</span>Before you start</h2>
+        <ul>
+          <li><strong>An approved <code>.com.np</code> domain.</strong> These are free from <a href="https://register.com.np" rel="noopener">register.com.np</a>, which is run by Mercantile Communications, the <code>.np</code> registry. You apply with your citizenship or company documents and the application is reviewed by hand. Pick a name tied to you or your business. The rules do change, so check the portal rather than any blog post.</li>
+          <li><strong>A project deployed on <a href="https://vercel.com" rel="noopener">Vercel</a></strong>, in any framework.</li>
+          <li><strong>A free <a href="https://dash.cloudflare.com/sign-up" rel="noopener">Cloudflare</a> account.</strong></li>
+          <li><strong><code>dig</code> and <code>curl</code></strong>, which come with macOS and Linux. On Windows, use WSL.</li>
+        </ul>
+        <p>Throughout this guide, replace <code>example.com.np</code> with your own domain.</p>
+
+        <h2 id="cloudflare"><span class="n">02</span>Add the domain to Cloudflare</h2>
+        <ol>
+          <li>Choose <strong>Add a domain</strong>, enter <code>example.com.np</code>, and pick the <strong>Free</strong> plan.</li>
+          <li><strong>Delete any records Cloudflare imports</strong> that you didn't create, especially <code>A</code> or <code>AAAA</code> records on the apex. They would conflict with Vercel's.</li>
+          <li>Copy the <strong>two nameservers</strong> Cloudflare assigns, for example <code>eva.ns.cloudflare.com</code> and <code>rohin.ns.cloudflare.com</code>. Yours will be different.</li>
+        </ol>
+
+        <h2 id="nameservers"><span class="n">03</span>Set nameservers on register.com.np</h2>
+        <p>Sign in, open your domain, and replace the existing nameservers with Cloudflare's: the first as primary, the second as secondary. Save. You can check the change straight away by asking a <code>.np</code> registry server directly, which skips every cache:</p>
+        <div class="code" data-label="Terminal">
+<pre>dig NS example.com.np @np-ns.npix.net.np +norec +noall +authority +answer
+<span class="o">example.com.np.  86400  IN  NS  eva.ns.cloudflare.com.
+example.com.np.  86400  IN  NS  rohin.ns.cloudflare.com.</span></pre>
+        </div>
+        <p>If the registry already shows Cloudflare but <code>dig +short NS example.com.np</code> doesn't yet, your resolver is just caching the old answer. The <code>86400</code> is the TTL in seconds, so the old nameservers can linger for <strong>up to 24 hours</strong>. In my case the change showed up within a few hours.</p>
+
+        <h2 id="vercel"><span class="n">04</span>Add the domain in Vercel</h2>
+        <p>Go to <strong>Project → Settings → Domains</strong>. Add <code>www.example.com.np</code>, then add <code>example.com.np</code> and choose <strong>redirect to www</strong>.</p>
+        <p>Make <code>www</code> the primary domain. Vercel recommends it because a subdomain can use a <code>CNAME</code>, which routes traffic more flexibly than a fixed IP. It also means visitors and search engines all end up at one address: <code>https://www.example.com.np/</code>, reached through a permanent <strong>308</strong> redirect. Both domains show <strong>Invalid Configuration</strong> until the DNS records exist; that's expected at this point.</p>
+
+        <h2 id="records"><span class="n">05</span>Create the DNS records</h2>
+        <p><strong>Copy the values from your own Vercel Domains page, not from a blog post (this one included).</strong> Vercel now hands out new edge IPs and per-project CNAMEs, so the familiar <code>76.76.21.21</code> / <code>cname.vercel-dns.com</code> pair is no longer what new projects show. Here is what my project showed, and what is live on this domain:</p>
+        <div class="tbl tbl--wide">
+          <table>
+            <thead><tr><th>Type</th><th>Name</th><th>Content</th><th>Proxy</th></tr></thead>
+            <tbody>
+              <tr><td><code>A</code></td><td><code>@</code></td><td><code>216.198.79.1</code></td><td>DNS only</td></tr>
+              <tr><td><code>A</code></td><td><code>@</code></td><td><code>64.29.17.1</code></td><td>DNS only</td></tr>
+              <tr><td><code>A</code></td><td><code>www</code></td><td><code>216.198.79.1</code></td><td>DNS only</td></tr>
+              <tr><td><code>A</code></td><td><code>www</code></td><td><code>216.198.79.65</code></td><td>DNS only</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>If Vercel shows you a <code>CNAME</code> for <code>www</code> instead, pointing at a project-specific <code>vercel-dns</code> host, use that. Either form works.</p>
+        <div class="note note--warn">
+          <b class="mono">Watch out</b>
+          <p>Cloudflare turns the proxy <strong>on</strong> by default for new <code>A</code> and <code>CNAME</code> records. Click the orange cloud so it turns grey before you save. A proxied record returns Cloudflare's IPs, and Vercel can't verify the domain.</p>
+        </div>
+        <p>Within minutes, Vercel should show <strong>Valid Configuration</strong> and issue a Let's Encrypt certificate. Cloudflare's banner saying your records "should be proxied" can be ignored.</p>
+
+        <h2 id="proxy"><span class="n">06</span>Grey cloud, not orange</h2>
+        <p>Vercel is already a global CDN with its own TLS and DDoS protection. <a href="https://vercel.com/docs/security/reverse-proxy" rel="noopener">Its docs</a> advise against putting a proxy in front of it: the extra hop adds latency, it hides real visitor traffic from Vercel's firewall, and you end up managing two caches. Use Cloudflare as a fast, free DNS host and nothing more.</p>
+        <p><strong>If you must proxy</strong> (for WAF rules or Workers), set <strong>SSL/TLS</strong> to <strong>Full (strict)</strong>. <strong>Flexible</strong> mode causes <code>ERR_TOO_MANY_REDIRECTS</code>: Cloudflare talks to Vercel over HTTP, Vercel redirects to HTTPS, and the loop repeats. New zones default to <strong>Automatic</strong> SSL/TLS, but check the setting anyway. Turn the proxy on only after Vercel has issued its certificate.</p>
+
+        <h2 id="verify"><span class="n">07</span>Verify from the terminal</h2>
+        <p>Browsers cache too much to trust. Run these instead:</p>
+        <div class="code" data-label="Terminal">
+<pre><span class="c"># Vercel IPs, not Cloudflare's 104.x / 172.x</span>
+dig +short example.com.np www.example.com.np
+
+<span class="c"># Apex → www with a permanent redirect</span>
+curl -sI https://example.com.np | grep -iE "^HTTP|^location"
+<span class="o">HTTP/2 308
+location: https://www.example.com.np/</span>
+
+<span class="c"># Valid certificate, served by Vercel</span>
+echo | openssl s_client -connect www.example.com.np:443 \
+  -servername www.example.com.np 2&gt;/dev/null | openssl x509 -noout -issuer -enddate
+curl -sI https://www.example.com.np | grep -i "^server"
+<span class="o">issuer=C=US, O=Let's Encrypt, ...
+server: Vercel</span></pre>
+        </div>
+        <p>Also redirect your old <code>*.vercel.app</code> address to <code>www</code> in the same Domains settings, so the two don't compete as duplicate content.</p>
+
+        <h2 id="email"><span class="n">08</span>Block email spoofing</h2>
+        <p>A domain with no mail records is easy to spoof. If you don't send email from it, add these two TXT records:</p>
+        <div class="tbl tbl--wide">
+          <table>
+            <thead><tr><th>Type</th><th>Name</th><th>Content</th></tr></thead>
+            <tbody>
+              <tr><td><code>TXT</code></td><td><code>@</code></td><td><code>v=spf1 -all</code></td></tr>
+              <tr><td><code>TXT</code></td><td><code>_dmarc</code></td><td><code>v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>If you later set up email on the domain, replace both records with the ones your mail provider gives you.</p>
+
+        <h2 id="seo"><span class="n">09</span>Canonical URLs, Google and Bing</h2>
+        <h3>Point the site at the new URL</h3>
+        <p>Update every absolute URL to <code>https://www.example.com.np</code>:</p>
+        <ul>
+          <li><code>rel="canonical"</code> on every page</li>
+          <li><code>og:url</code> and <code>og:image</code></li>
+          <li>JSON-LD</li>
+          <li>each <code>&lt;loc&gt;</code> in <code>sitemap.xml</code></li>
+          <li>the <code>Sitemap:</code> line in <code>robots.txt</code></li>
+        </ul>
+        <p>Then search the codebase for the old domain:</p>
+        <div class="code" data-label="Terminal">
+<pre>grep -rn "vercel.app" --include="*.html" --include="*.xml" --include="*.txt" .</pre>
+        </div>
+        <h3>Google Search Console</h3>
+        <ol>
+          <li>Choose <strong>Add property → Domain</strong>, not URL prefix, and enter <code>example.com.np</code>. A Domain property covers <code>www</code>, the apex and every subdomain.</li>
+          <li>Add the <code>google-site-verification=…</code> TXT record to <code>@</code> in Cloudflare, then click <strong>Verify</strong>.</li>
+          <li>Submit <code>https://www.example.com.np/sitemap.xml</code>, then use <strong>URL inspection → Request indexing</strong> on your homepage.</li>
+        </ol>
+        <div class="note">
+          <p>Google's "verify automatically with Cloudflare" option gives Google permission to edit your DNS. Adding the TXT record yourself takes 30 seconds and grants nothing. Keep that record for as long as you want the property verified.</p>
+        </div>
+        <h3>Bing Webmaster Tools</h3>
+        <p>Bing's index also feeds DuckDuckGo, Yahoo and several AI search tools. In <a href="https://www.bing.com/webmasters" rel="noopener">Bing Webmaster Tools</a>, choose <strong>Import from Google Search Console</strong>. It copies your verification and sitemaps. Then submit your key pages under <strong>URL Submission</strong>. Reports can take up to 48 hours to appear.</p>
+        <h3>Analytics</h3>
+        <p>Enable <strong>Vercel Web Analytics</strong>. It uses no cookies, so you need no consent banner. Then check that <code>/_vercel/insights/script.js</code> returns <code>200</code> on the new domain.</p>
+
+        <h2 id="errors"><span class="n">10</span>Common errors</h2>
+        <div class="tbl tbl--wide tbl--stack">
+          <table>
+            <thead><tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr></thead>
+            <tbody>
+              <tr><td data-l="Symptom">Vercel shows <strong>Invalid Configuration</strong> for hours</td><td data-l="Cause">Nameservers not live yet, or the record is proxied</td><td data-l="Fix">Check with <code>dig … @np-ns.npix.net.np</code>, and set the record to DNS only</td></tr>
+              <tr><td data-l="Symptom"><code>ERR_TOO_MANY_REDIRECTS</code></td><td data-l="Cause">Proxy on, with SSL set to Flexible</td><td data-l="Fix">Turn the proxy off, or switch to Full (strict)</td></tr>
+              <tr><td data-l="Symptom">Only <code>www</code> or only the apex works</td><td data-l="Cause">One domain or one record is missing</td><td data-l="Fix">Add both in Vercel, with a record for each</td></tr>
+              <tr><td data-l="Symptom">Some visitors see an old page</td><td data-l="Cause">A leftover <code>A</code>/<code>AAAA</code> record imported by Cloudflare</td><td data-l="Fix">Delete every apex record that isn't one of Vercel's</td></tr>
+              <tr><td data-l="Symptom">Certificate error</td><td data-l="Cause">A <code>CAA</code> record that blocks Let's Encrypt</td><td data-l="Fix">Remove it, or add <code>0 issue "letsencrypt.org"</code></td></tr>
+              <tr><td data-l="Symptom">Google still shows <code>vercel.app</code></td><td data-l="Cause">The canonical still points to the old URL, or the redirect is missing</td><td data-l="Fix">Fix both, then request indexing</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2 id="faq"><span class="n">11</span>FAQ</h2>
+        <div class="faq">
+          <details>
+            <summary>Is a .com.np domain really free?</summary>
+            <p>Yes. Registering through register.com.np costs nothing. You only wait for the manual review.</p>
+          </details>
+          <details>
+            <summary>76.76.21.21 or 216.198.79.1?</summary>
+            <p>Use whatever your own Vercel Domains page shows. New projects get the <code>216.198.79.x</code> range and per-project CNAMEs. <code>76.76.21.21</code> comes from older guides.</p>
+          </details>
+          <details>
+            <summary>How do I add a subdomain like app.example.com.np?</summary>
+            <p>Add it in the Vercel project, then create the CNAME that Vercel shows in Cloudflare, set to DNS only. It usually verifies within minutes.</p>
+          </details>
+          <details>
+            <summary>Will moving from vercel.app hurt my SEO?</summary>
+            <p>No, as long as you use a 308 redirect and update your canonical URLs. The redirect passes the old URL's ranking to the new address.</p>
+          </details>
+        </div>
+
+        <h2 id="checklist"><span class="n">12</span>Checklist</h2>
+        <ul class="check">
+          <li>The registry shows Cloudflare's nameservers (check with <code>dig @np-ns.npix.net.np</code>)</li>
+          <li>Cloudflare has only Vercel's records, all set to DNS only</li>
+          <li>Vercel shows Valid Configuration for both <code>www</code> and the apex</li>
+          <li>The apex and <code>vercel.app</code> both 308-redirect to <code>https://www.</code>, and the certificate is valid</li>
+          <li>SPF and DMARC are set to reject (if you send no email)</li>
+          <li>Canonical, OG, JSON-LD, sitemap and robots.txt all use the new URL</li>
+          <li>Search Console is verified, the sitemap is submitted and indexing is requested</li>
+          <li>The domain is imported into Bing, and analytics returns 200</li>
+        </ul>
+
+        <hr />
+        <h3>References</h3>
+        <ul>
+          <li><a href="https://vercel.com/docs/domains/working-with-domains/add-a-domain" rel="noopener">Vercel: Adding a domain</a></li>
+          <li><a href="https://vercel.com/docs/domains/troubleshooting" rel="noopener">Vercel: Troubleshooting domains</a></li>
+          <li><a href="https://vercel.com/docs/security/reverse-proxy" rel="noopener">Vercel: Using a reverse proxy</a></li>
+          <li><a href="https://developers.cloudflare.com/ssl/origin-configuration/ssl-modes/" rel="noopener">Cloudflare: SSL/TLS encryption modes</a></li>
+          <li><a href="https://support.google.com/webmasters/answer/9008080" rel="noopener">Google: Verify site ownership</a></li>
+        </ul>
+
+        <aside class="author" aria-label="About the author">
+          <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12"/><path d="M9 28V12l5.5 9L20 12v16M23 28l5-16 5 16M25 23h6"/></svg>
+          <p><b>Manish Agrawal</b> is a Senior Mobile &amp; Software Developer with 7 years of experience shipping Android, cross-platform and web apps. He builds and runs <a href="https://snookbill.com" rel="noopener">SnookBill</a> and <a href="https://app.myrentloop.com" rel="noopener">MyRentLoop</a>. <a href="../../#contact">Get in touch</a>.</p>
+        </aside>
+      </div>
+    </article>
+  </main>
+
+  <footer class="foot mono">
+    <span>© 2026 Manish Agrawal</span>
+    <a href="../">More posts</a>
+    <a href="../../">Portfolio ↗</a>
+  </footer>
+  <script src="../blog.js?v=202611301700" defer></script>
+</body>
+</html>
