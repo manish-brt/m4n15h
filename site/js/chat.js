@@ -51,7 +51,7 @@
     { k: ['resume', 'résumé', 'cv', 'pdf', 'download'], a: `You can download Manish's résumé (PDF) with the Résumé button in the hero or the contact section of this page.` },
     { k: ['location', 'where', 'based', 'live', 'country', 'relocate', 'timezone', 'address'], a: `Manish hasn't shared his location here. He works with teams remotely and has worked with companies in Delhi, Gurugram and Kathmandu. To discuss work arrangements, reach him at ${L.email}.` },
     { k: ['github', 'linkedin', 'stackoverflow', 'stack', 'overflow', 'social', 'profiles', 'code', 'repos', 'open', 'source'], a: `Profiles: ${L.gh} · ${L.li} · ${L.so}` },
-    { k: ['blog', 'writing', 'articles', 'posts'], a: `Manish's blog is coming soon. Meanwhile, you can see his answers on ${L.so}.` },
+    { k: ['blog', 'writing', 'articles', 'posts'], a: `Latest post: <a href="blog/com-np-domain-vercel-cloudflare/">Connect a .com.np domain to Vercel with Cloudflare DNS</a>, a step-by-step 2026 guide. All posts are on the <a href="blog/">blog</a>, and his answers are on ${L.so}.` },
     { k: ['soft', 'communication', 'management', 'people', 'documentation', 'debugging', 'reviews'], a: `Soft skills on his resume: people management, excellent communication, mind-mapping, technical documentation and debugging. He has mentored a team of 3 and regularly conducts code reviews.` },
   ];
   const STOP = new Set('a an the is are was were do does did of in on at to for with and or what which who how why when me my his him he you your i can could would tell about please there any has have'.split(' '));
@@ -79,8 +79,9 @@
 
   function esc(s) { return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
   // Only these link targets are ever rendered as clickable.
-  const SAFE_URL = /^https:\/\/(www\.|app\.)?(github\.com|linkedin\.com|stackoverflow\.com|play\.google\.com|apps\.apple\.com|doctorhippo\.in|snookbill\.com|myrentloop\.com|wa\.me)(\/|$)/;
-  const SAFE_HREF = (u) => SAFE_URL.test(u) || /^mailto:manish\.agrawal\.np@gmail\.com$/.test(u);
+  const SAFE_URL = /^https:\/\/(www\.|app\.)?(github\.com|linkedin\.com|stackoverflow\.com|play\.google\.com|apps\.apple\.com|doctorhippo\.in|manishagrawal\.com\.np|snookbill\.com|myrentloop\.com|wa\.me)(\/|$)/;
+  const LOCAL_URL = /^blog\/([a-z0-9-]+\/)?$/;
+  const SAFE_HREF = (u) => SAFE_URL.test(u) || LOCAL_URL.test(u) || /^mailto:manish\.agrawal\.np@gmail\.com$/.test(u);
 
   // render model output: escape everything, then linkify allow-listed URLs/emails and **bold**
   function renderRemote(text) {
@@ -104,7 +105,7 @@
         const tag = n.tagName;
         if (tag === 'A' && SAFE_HREF(n.getAttribute('href') || '')) {
           const a = document.createElement('a'); a.href = n.getAttribute('href');
-          if (!a.href.startsWith('mailto:')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+          if (!a.href.startsWith('mailto:') && !LOCAL_URL.test(n.getAttribute('href'))) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
           walk(n, a); to.appendChild(a);
         } else if (tag === 'STRONG' || tag === 'B') { const s = document.createElement('strong'); walk(n, s); to.appendChild(s); }
         else if (tag === 'BR') to.appendChild(document.createElement('br'));

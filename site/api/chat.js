@@ -53,7 +53,8 @@ ACHIEVEMENTS
 - Qualified the COMPEX exam held by the Embassy of India, 2014 (scholarship).
 - Scored 2040/2400 in SAT II, May 2014, to qualify under the DASA scheme.
 
-BLOG: Coming soon.
+BLOG (https://www.manishagrawal.com.np/blog/):
+- "Connect a .com.np domain to Vercel with Cloudflare DNS" (30 Nov 2026): register.com.np nameservers, Vercel DNS records kept DNS-only in Cloudflare, www as primary with 308 apex redirect, SSL checks, null SPF/DMARC, Google Search Console domain property, Bing import, Vercel Web Analytics. URL: https://www.manishagrawal.com.np/blog/com-np-domain-vercel-cloudflare/
 `;
 
 const SYSTEM = `You are "manish.ai", a friendly assistant on Manish Agrawal's portfolio website.
