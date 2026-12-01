@@ -1,17 +1,8 @@
-/* "Ask my AI" — answers only from Manish's resume + verified links.
-   If an AI endpoint is configured (api/chat on Vercel/Netlify), it uses Claude.
-   Otherwise (e.g. GitHub Pages) it falls back to an in-browser resume engine.
+/* "Ask my AI" — answers in the browser from Manish's resume + verified links.
+   No server, no API: a keyword match against the knowledge base below.
    Conversation is remembered in this browser only (localStorage). */
 (function () {
-  const $ = (s, c = document) => c.querySelector(s);
-  const body = document.body;
-  const fab = $('.ai-fab'), panel = $('#ai-panel'), log = $('.ai__log'), form = $('.ai__form'), input = $('#ai-input'), sugg = $('.ai__suggest');
-  if (!fab || !panel) return;
-
   const STORE = 'manish-ai-chat-v1';
-  const host = location.hostname;
-  let endpoint = window.AI_ENDPOINT !== undefined ? window.AI_ENDPOINT
-    : (location.protocol === 'file:' || host.endsWith('github.io') || host === 'localhost' || host === '127.0.0.1') ? '' : 'api/chat';
 
   const L = {
     email: '<a href="mailto:manish.agrawal.np@gmail.com">manish.agrawal.np@gmail.com</a>',
@@ -34,13 +25,10 @@
     { k: ['snookbill', 'snooker', 'pool', 'billiards', 'gaming', 'futsal', 'club', 'venue', 'billing'], a: `SnookBill (${L.sb}) is Manish's own product: billing and club management for snooker and pool clubs, gaming zones and futsal courts in Nepal and India. It has:\n• Live table timers billed per minute, hour or game\n• Split bills, loser-pays, customer khata, member tiers and open tabs\n• Kitchen display orders with stock tracking\n• Staff permissions, attendance, payroll and expenses\n• Analytics and a 6 AM daily email report\n• A club website with online booking, tournaments, thermal/PDF invoices and daily Google Drive backup\nIt's an installable PWA for phone, tablet or PC, runs many clubs on one platform, and offers a 14-day free trial.\nBuilt with Next.js, React, TypeScript, PostgreSQL (Prisma) and Tailwind CSS.` },
     { k: ['myrentloop', 'rentloop', 'rent', 'landlord', 'landlords', 'tenant', 'tenants', 'meter', 'property'], a: `MyRentLoop (${L.rl}) is Manish's own product: a rent, meter and bill manager for landlords in Nepal ("Collect rent, not headaches"). It has:\n• Electricity and water readings with NEA slab rates\n• Bulk bills shared on WhatsApp, with scheduled reminders\n• eSewa, Khalti and FonePay QR codes on every bill\n• Reminders by push and WhatsApp\n• Owner and tenant apps, expenses and profit tracking, and a 3D building view\n• Nepali, Hindi and English with the Bikram Sambat calendar\n• Works offline and syncs changes when back online\nIt's free for up to 2 units.\nBuilt with React, Vite, TypeScript, a Hono API on PostgreSQL, and works offline as a PWA with web push reminders.` },
     { k: ['products', 'product', 'saas', 'startup', 'building', 'founder', 'own', 'side'], a: `Manish builds and runs his own products:\n• SnookBill (${L.sb}): billing and club management for snooker clubs, gaming zones and futsal courts in Nepal and India (Next.js, React, PostgreSQL)\n• MyRentLoop (${L.rl}): rent, meter and bill management for landlords in Nepal (React, Hono, PostgreSQL, offline-first PWA)\nBoth are live, and he designs, builds and runs them end to end. Ask me about either one for details.` },
-    { k: ['experience', 'years', 'long', 'career', 'worked', 'work', 'jobs', 'companies', 'history', 'timeline'], a: `Career timeline:\n• Senior Android Developer — Advantium Technologies, Delhi (Jun 2022 – Apr 2025)\n• Ionic Developer (freelance) — Rumsan, Kathmandu (Nov 2023 – Nov 2024)\n• Software Developer (freelance/remote) — Sep 2020 – Apr 2022\n• Software Developer — Fi Ellements Pvt. Ltd, Gurugram (May 2018 – Aug 2020)` },
     { k: ['advantium', 'saral', 'senior', 'dau', 'downloads', 'users', 'scale', 'scaled', 'biggest', 'impact', 'achievement'], a: `At Advantium Technologies (Jun 2022 – Apr 2025) Manish scaled the Android Saral App to 10K+ daily active users and 10L+ (1 million+) downloads. He built major modules — Social Media, Greetings, Man Ki Baat, Tiffin pe Charcha and WhatsApp — using MVVM + Clean Architecture with Kotlin, Jetpack (Room, ViewModel, LiveData, Navigation), Retrofit, Glide and Firebase, and improved retention with Firebase Analytics, Clarity and notifications. Link: ${L.saral}` },
     { k: ['rumsan', 'plastic', 'bank', 'ionic', 'mentor', 'mentored', 'team', 'lead', 'led', 'leadership'], a: `At Rumsan (freelance, Nov 2023 – Nov 2024) Manish led the from-scratch revamp of the Plastic Bank mobile apps with Ionic React + Capacitor — ${L.pbA} (10K+ downloads) and ${L.pbI} — and mentored a team of 3 developers.` },
     { k: ['doctorhippo', 'telemedicine', 'doctor', 'health', 'freelance', 'remote', 'spark', 'educorp', 'elearning', 'exoplayer', 'video'], a: `As a freelance/remote developer (Sep 2020 – Apr 2022):\n• DoctorHippo (telemedicine) — built the platform with Ionic React + Capacitor so patients can book offline/online consultations. ${L.dh}\n• Spark Educorp (eLearning) — improved and fixed the native Android app; integrated ExoPlayer and YouTube Player for video lectures.` },
     { k: ['fi', 'ellements', 'gurugram', 'celebrity', 'univox', 'carzeva', 'laundry', 'leasekey', 'pashuchikitsa', 'first', 'early'], a: `At Fi Ellements Pvt. Ltd, Gurugram (May 2018 – Aug 2020) Manish built: Celebrity App (React Native), Univox Community (Ionic Angular — Android 1L+ downloads + iOS), and native Android (Java) apps Carzeva, Let's Laundry, LeaseKey and Pashuchikitsa. He was named Most Promising Employee of the Month in September 2018.` },
-    { k: ['projects', 'project', 'apps', 'portfolio', 'built', 'shipped', 'links', 'link'], a: `His own products: SnookBill (${L.sb}) and MyRentLoop (${L.rl}).\nClient work with live links:\n• Saral App — ${L.saral}\n• Plastic Bank — ${L.pbA} · ${L.pbI}\n• DoctorHippo — ${L.dh}\nAlso shipped: Univox Community, Celebrity App, Spark Educorp, Carzeva, Let's Laundry, LeaseKey and Pashuchikitsa (public listings for these are no longer available). Code: ${L.gh}` },
-    { k: ['skills', 'stack', 'tech', 'technologies', 'tools', 'know', 'languages', 'expertise'], a: `Skills:\n• Android — Kotlin, Java, Jetpack Compose, MVVM/MVI/MVP, Clean Architecture, Coroutines, Flows, Room, Hilt/Dagger, Retrofit, WorkManager, CameraX, ExoPlayer, Firebase, CI/CD\n• Cross-platform — Ionic (React/Angular, Capacitor, Cordova), React Native (Expo), Flutter, Kotlin & Compose Multiplatform\n• Web / full-stack — React, Next.js, Vite, Tailwind CSS, Node.js, Hono, PostgreSQL, Prisma, PWAs, TypeScript, Python (Django), MySQL\n• AI — LLMs, RAG, LangChain, Gemini (Gemma), Google ML Kit, Claude, Cursor, Streamlit, Gradio` },
     { k: ['android', 'kotlin', 'java', 'compose', 'jetpack', 'native', 'mvvm', 'architecture', 'clean', 'hilt', 'room', 'coroutines'], a: `Native Android is Manish's core: Kotlin and Java, Jetpack (Compose, Room/SQLite, ViewModel, Navigation, Paging, WorkManager, CameraX), Coroutines, Flows, LiveData, Dagger/Hilt, Retrofit, Glide, ExoPlayer, Firebase, Material Design, JUnit, deep links, offline-first and CI/CD — usually with MVVM/MVI and Clean Architecture.` },
     { k: ['flutter', 'react', 'native', 'cross', 'platform', 'hybrid', 'kmp', 'kmm', 'multiplatform', 'capacitor', 'cordova', 'expo'], a: `Cross-platform: Ionic (React & Angular with Capacitor/Cordova), React Native (JavaScript/TypeScript, Expo), Flutter (Dart), Kotlin Multiplatform (KMP) and Compose Multiplatform (CMP). He's shipped production apps with Ionic (Plastic Bank, DoctorHippo, Univox) and React Native (Celebrity App).` },
     { k: ['ai', 'llm', 'rag', 'langchain', 'gemini', 'ml', 'machine', 'claude', 'cursor', 'gradio', 'streamlit'], a: `AI skills listed on Manish's resume: Google Antigravity, Google ML Kit, Cursor, Claude, LLMs, RAG, LangChain, Gemini (Gemma), Python, Streamlit and Gradio.` },
@@ -53,47 +41,49 @@
     { k: ['github', 'linkedin', 'stackoverflow', 'stack', 'overflow', 'social', 'profiles', 'code', 'repos', 'open', 'source'], a: `Profiles: ${L.gh} · ${L.li} · ${L.so}` },
     { k: ['blog', 'writing', 'articles', 'posts'], a: `Latest post: <a href="blog/com-np-domain-vercel-cloudflare/">Connect a .com.np domain to Vercel with Cloudflare DNS</a>, a step-by-step 2026 guide. All posts are on the <a href="blog/">blog</a>, and his answers are on ${L.so}.` },
     { k: ['soft', 'communication', 'management', 'people', 'documentation', 'debugging', 'reviews'], a: `Soft skills on his resume: people management, excellent communication, mind-mapping, technical documentation and debugging. He has mentored a team of 3 and regularly conducts code reviews.` },
+    // generic topics last: on a tie, the specific topic (Flutter, Android, soft skills…) wins
+    { k: ['experience', 'years', 'long', 'career', 'worked', 'work', 'jobs', 'companies', 'history', 'timeline'], a: `Career timeline:\n• Senior Android Developer — Advantium Technologies, Delhi (Jun 2022 – Apr 2025)\n• Ionic Developer (freelance) — Rumsan, Kathmandu (Nov 2023 – Nov 2024)\n• Software Developer (freelance/remote) — Sep 2020 – Apr 2022\n• Software Developer — Fi Ellements Pvt. Ltd, Gurugram (May 2018 – Aug 2020)` },
+    { k: ['projects', 'project', 'apps', 'portfolio', 'built', 'shipped', 'links', 'link'], a: `His own products: SnookBill (${L.sb}) and MyRentLoop (${L.rl}).\nClient work with live links:\n• Saral App — ${L.saral}\n• Plastic Bank — ${L.pbA} · ${L.pbI}\n• DoctorHippo — ${L.dh}\nAlso shipped: Univox Community, Celebrity App, Spark Educorp, Carzeva, Let's Laundry, LeaseKey and Pashuchikitsa (public listings for these are no longer available). Code: ${L.gh}` },
+    { k: ['skills', 'stack', 'tech', 'technologies', 'tools', 'know', 'languages', 'expertise'], a: `Skills:\n• Android — Kotlin, Java, Jetpack Compose, MVVM/MVI/MVP, Clean Architecture, Coroutines, Flows, Room, Hilt/Dagger, Retrofit, WorkManager, CameraX, ExoPlayer, Firebase, CI/CD\n• Cross-platform — Ionic (React/Angular, Capacitor, Cordova), React Native (Expo), Flutter, Kotlin & Compose Multiplatform\n• Web / full-stack — React, Next.js, Vite, Tailwind CSS, Node.js, Hono, PostgreSQL, Prisma, PWAs, TypeScript, Python (Django), MySQL\n• AI — LLMs, RAG, LangChain, Gemini (Gemma), Google ML Kit, Claude, Cursor, Streamlit, Gradio` },
   ];
   const STOP = new Set('a an the is are was were do does did of in on at to for with and or what which who how why when me my his him he you your i can could would tell about please there any has have'.split(' '));
-  const tokens = (s) => s.toLowerCase().replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w && !STOP.has(w));
+  const tokens = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-z0-9\s]/g, ' ').split(/\s+/).filter((w) => w && !STOP.has(w));
 
   function localAnswer(q) {
     const t = tokens(q);
-    if (!t.length || /^(hi|hello|hey|namaste|yo)\b/i.test(q.trim())) return `Hi! I can answer questions about Manish's experience, skills, projects, education and how to contact him. What would you like to know?`;
-    if (/salary|rate|price|cost|charge|age|married|religion|politic/i.test(q)) return `That isn't in Manish's resume, so I can't say. Please ask him directly at ${L.email}.`;
+    if (!t.length || /^(hi|hello|hey|namaste|yo)[\s!.,]*$/i.test(q.trim())) return `Hi! I can answer questions about Manish's experience, skills, projects, education and how to contact him. What would you like to know?`;
+    if (/\b(salary|rates?|price|cost|charge|age|married|religion|politic\w*)\b/i.test(q)) return `That isn't in Manish's resume, so I can't say. Please ask him directly at ${L.email}.`;
     let best = null, score = 0;
     for (const e of KB) {
       let s = 0;
-      for (const w of t) for (const k of e.k) { if (w === k) s += 2; else if (w.length > 3 && (k.startsWith(w) || w.startsWith(k))) s += 1; }
+      // an entry's first key is its name (e.g. a product), so an exact hit on it outranks generic words
+      for (const w of t) for (const k of e.k) { if (w === k) s += k === e.k[0] ? 5 : 2; else if (w.length > 3 && (k.startsWith(w) || w.startsWith(k))) s += 1; }
       if (s > score) { score = s; best = e; }
     }
     return score >= 2 ? best.a : `I'm not sure — that isn't covered in Manish's resume. Try asking about his experience, skills, projects or education, or contact him at ${L.email}.`;
   }
 
+  // Under Node (tests/chat.test.js) there is no page: hand the answer engine to the test and stop.
+  if (typeof document === 'undefined') { module.exports = localAnswer; return; }
+  const $ = (s, c = document) => c.querySelector(s);
+  const body = document.body;
+  const fab = $('.ai-fab'), panel = $('#ai-panel'), log = $('.ai__log'), form = $('.ai__form'), input = $('#ai-input'), sugg = $('.ai__suggest');
+  if (!fab || !panel) return;
+
   /* ---------- state ---------- */
-  const GREETING = `Hi, I'm Manish's AI assistant. Ask me anything about his experience, skills or projects.`;
+  const GREETING = `Hi! Ask me anything about Manish's experience, skills or projects. Answers come from his resume.`;
   const SUGGESTIONS = ['What does Manish do?', 'What products is he building?', 'What is SnookBill?', 'What is MyRentLoop?', 'Biggest impact?', 'Tech stack?', 'Show me projects', 'Cross-platform experience?', 'Education?', 'How can I hire him?'];
   let history = [];
   const load = () => { try { history = JSON.parse(localStorage.getItem(STORE)) || []; } catch (e) { history = []; } };
   const save = () => { try { localStorage.setItem(STORE, JSON.stringify(history.slice(-40))); } catch (e) {} };
 
-  function esc(s) { return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])); }
   // Only these link targets are ever rendered as clickable.
   const SAFE_URL = /^https:\/\/(www\.|app\.)?(github\.com|linkedin\.com|stackoverflow\.com|play\.google\.com|apps\.apple\.com|doctorhippo\.in|manishagrawal\.com\.np|snookbill\.com|myrentloop\.com|wa\.me)(\/|$)/;
   const LOCAL_URL = /^blog\/([a-z0-9-]+\/)?$/;
   const SAFE_HREF = (u) => SAFE_URL.test(u) || LOCAL_URL.test(u) || /^mailto:manish\.agrawal\.np@gmail\.com$/.test(u);
 
-  // render model output: escape everything, then linkify allow-listed URLs/emails and **bold**
-  function renderRemote(text) {
-    let h = esc(text);
-    h = h.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-    h = h.replace(/https:\/\/[^\s<)"']+/g, (u) => (SAFE_URL.test(u) ? `<a href="${u}">${u}</a>` : u));
-    h = h.replace(/manish\.agrawal\.np@gmail\.com/g, '<a href="mailto:manish.agrawal.np@gmail.com">manish.agrawal.np@gmail.com</a>');
-    return h;
-  }
-
   // Rebuild markup from an inert document, keeping only text, <br>, <strong> and safe <a>.
-  // Protects against anything unexpected in stored history or model output.
+  // Protects against anything unexpected in stored history (localStorage can be edited).
   function sanitizeInto(target, html) {
     const tpl = document.createElement('template'); // inert: no scripts, no image loads, no handlers
     tpl.innerHTML = html;
@@ -136,18 +126,6 @@
     });
   }
 
-  async function remoteAnswer(q) {
-    const msgs = history.slice(-12).map((m) => ({ role: m.role, content: m.role === 'user' ? m.content : (m.text || '') }));
-    msgs.push({ role: 'user', content: q });
-    const ctrl = new AbortController(); const to = setTimeout(() => ctrl.abort(), 20000);
-    try {
-      const r = await fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ messages: msgs }), signal: ctrl.signal });
-      if (!r.ok) throw new Error('bad status ' + r.status);
-      const j = await r.json(); if (!j.reply) throw new Error('empty');
-      return j.reply;
-    } finally { clearTimeout(to); }
-  }
-
   let busy = false;
   async function ask(q) {
     q = q.trim(); if (!q || busy) return;
@@ -155,17 +133,10 @@
     history.push({ role: 'user', content: q }); bubble('user', q); save(); renderSuggestions();
     const typing = bubble('bot', ''); typing.classList.add('msg--typing');
     for (let i = 0; i < 3; i++) typing.appendChild(document.createElement('i'));
-    let html, text;
-    if (endpoint) {
-      try { text = await remoteAnswer(q); html = renderRemote(text); }
-      catch (e) { endpoint = ''; }
-    }
-    if (!html) {
-      await new Promise((r) => setTimeout(r, 450 + Math.random() * 400));
-      html = localAnswer(q); text = html.replace(/<[^>]+>/g, '');
-    }
+    await new Promise((r) => setTimeout(r, 450 + Math.random() * 400));
+    const html = localAnswer(q);
     typing.remove();
-    history.push({ role: 'assistant', html, text }); bubble('assistant', html); save();
+    history.push({ role: 'assistant', html }); bubble('assistant', html); save();
     busy = false; input.focus({ preventScroll: true });
   }
 
