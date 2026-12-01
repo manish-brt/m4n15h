@@ -21,14 +21,12 @@ No framework, no build step, no third-party requests. Just HTML, CSS, vanilla Ja
   <img alt="WebGL" src="https://img.shields.io/badge/WebGL-0b0d12?style=flat-square&logo=webgl&logoColor=white" />
   <img alt="Vercel" src="https://img.shields.io/badge/Vercel-0b0d12?style=flat-square&logo=vercel&logoColor=white" />
   <img alt="Cloudflare DNS" src="https://img.shields.io/badge/Cloudflare%20DNS-0b0d12?style=flat-square&logo=cloudflare&logoColor=F38020" />
-  <img alt="Claude" src="https://img.shields.io/badge/Claude%20chat-0b0d12?style=flat-square&logo=anthropic&logoColor=white" />
 </p>
 
 <p>
   <a href="#-quick-start">Quick start</a> ·
   <a href="#-features">Features</a> ·
   <a href="#-project-structure">Structure</a> ·
-  <a href="#-ai-chat-optional">AI chat</a> ·
   <a href="#-deployment">Deployment</a> ·
   <a href="#-writing-a-blog-post">Blog</a>
 </p>
@@ -117,9 +115,9 @@ Go to **http://localhost:5280** in your browser.
 <td width="50%" valign="top">
 
 ### 🤖 "Ask my AI" chat
-- Answers questions about Manish's work, skills and products.
-- Runs on **Claude** when an API key is set, and falls back to a built-in résumé engine otherwise.
-- Sanitised output, links limited to an allowlist, and per-IP rate limiting.
+- Answers questions about Manish's work, skills and products, right in the browser.
+- No server and no API key: it matches the question against a built-in résumé knowledge base.
+- Sanitised output, links limited to an allowlist, history kept only in the visitor's browser.
 
 </td>
 <td width="50%" valign="top">
@@ -148,7 +146,6 @@ Go to **http://localhost:5280** in your browser.
     │   ├── hero-gl.js            # Liquid-glass hero shader (raw WebGL)
     │   ├── ripple.js             # Ripple effect on app screenshots (WebGL)
     │   └── chat.js               # "Ask my AI" widget and built-in résumé engine
-    ├── api/chat.js               # Optional serverless Claude backend (Vercel only)
     ├── blog/                     # Blog index, shared blog.css/blog.js, one folder per post
     ├── p/                        # Share-preview pages for SnookBill and MyRentLoop
     ├── assets/                   # Images, icon sprite, résumé PDF, share images
@@ -161,39 +158,6 @@ Go to **http://localhost:5280** in your browser.
 
 <br />
 
-## 🤖 AI chat (optional)
-
-Out of the box, the chat answers from a built-in résumé engine. That's what runs on GitHub Pages. To have **Claude** answer instead, the site has to run on Vercel, where `site/api/chat.js` becomes the `/api/chat` endpoint.
-
-**Run it locally with the API**
-
-1. Install the Vercel CLI.
-
-   ```bash
-   npm i -g vercel
-   ```
-
-2. Put your key in `site/.env.local`. This file is git-ignored; never commit it.
-
-   ```bash
-   echo "ANTHROPIC_API_KEY=your-key-here" > site/.env.local
-   ```
-
-3. Start the Vercel dev server from `site/`. It serves the pages and the `/api/chat` function together.
-
-   ```bash
-   cd site && vercel dev --listen 5280
-   ```
-
-| Variable | Required | Default | Purpose |
-| --- | :---: | --- | --- |
-| `ANTHROPIC_API_KEY` | ✅ | — | Turns on Claude answers in the chat |
-| `ANTHROPIC_MODEL` | — | `claude-haiku-5-5` | Overrides the model |
-
-In production, set these under **Vercel → Project → Settings → Environment Variables**.
-
-<br />
-
 ## 🚀 Deployment
 
 Pushing to `main` deploys the site to both hosts automatically whenever something in `site/` changes.
@@ -201,7 +165,7 @@ Pushing to `main` deploys the site to both hosts automatically whenever somethin
 | Host | URL | How it deploys |
 | --- | --- | --- |
 | **Vercel** (primary) | [www.manishagrawal.com.np](https://www.manishagrawal.com.np) | Git-connected, Root Directory `site`. Other branches get preview URLs; commits that don't touch `site/` are skipped. |
-| **GitHub Pages** (mirror) | [manish-brt.github.io/m4n15h](https://manish-brt.github.io/m4n15h/) | [`pages.yml`](.github/workflows/pages.yml) copies `site/` to `gh-pages`, leaving out server-only files. |
+| **GitHub Pages** (mirror) | [manish-brt.github.io/m4n15h](https://manish-brt.github.io/m4n15h/) | [`pages.yml`](.github/workflows/pages.yml) copies `site/` to `gh-pages`, leaving out Vercel-only files. |
 
 <details>
 <summary><b>Domain and DNS setup</b></summary>
@@ -247,6 +211,7 @@ For GitHub Pages, run the **Deploy to GitHub Pages** workflow from the Actions t
 
 - **Facts only.** Every claim on the site comes from the résumé or the real product repos. Don't add numbers you can't back up.
 - **No inline `<script>` or `style=""`.** The CSP blocks them. Put code in `js/` and styles in `styles.css`.
+- **Chat answers live in `site/js/chat.js`** (the `KB` list). When a fact changes on the page, update it there and in `llms.txt` too, then run `node --test` from the repo root to check the chat still answers correctly.
 - **Cache-busting.** After changing a CSS, JS or icon file, update the `?v=` stamp in `index.html` (search for the current value and replace all).
 - **Use the `www` URL for absolute links** (canonical, OG, sitemap, llms.txt).
 - **Secrets stay local.** `.env*` and `.vercel/` are git-ignored and excluded from deploys.
