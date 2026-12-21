@@ -107,7 +107,7 @@
     const id = a.getAttribute('href'); if (id.length < 2) return;
     const el = document.getElementById(id.slice(1)); if (!el) return;
     e.preventDefault(); closeMenu(); scrollToEl(el);
-    history.replaceState(null, '', id === '#top' ? location.pathname : id);
+    history.replaceState(null, '', id === '#top' ? location.pathname + location.search : id);
   }));
 
   /* ---------- menu ---------- */
@@ -295,13 +295,6 @@
     }, { passive: true });
   }
 
-  /* ---------- privacy-friendly analytics (Vercel Web Analytics, cookie-free; only on the Vercel-served hosts) ---------- */
-  if (/(^|\.)manishagrawal\.com\.np$|\.vercel\.app$/.test(location.hostname)) {
-    window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
-    const sc = document.createElement('script'); sc.src = '/_vercel/insights/script.js'; sc.defer = true;
-    document.head.appendChild(sc);
-  }
-
   /* ---------- cursor ---------- */
   if (fine && !reduce) {
     body.classList.add('has-cursor');
@@ -445,6 +438,30 @@
   function countUp(el) {
     const end = +el.dataset.count, t0 = performance.now(), d = 1000;
     (function f(n) { const p = Math.min(1, (n - t0) / d); el.textContent = Math.round(end * (1 - Math.pow(1 - p, 4))); if (p < 1) requestAnimationFrame(f); })(t0);
+  }
+
+  /* contact form: posts to a Google Apps Script web app (tools/contact-sheet.gs). Its /exec URL goes here. The form is hidden in the HTML so it never shows without JavaScript. */
+  const CONTACT_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzqjUSj6xfSB2-DJ_bv271kgxh3IdbHrh3C6Q2n1x-0xfo1InJU_ahyEinWvYGK76jY4g/exec';
+  const cform = $('#contact-form');
+  if (cform) {
+    cform.hidden = false;
+    const status = $('.cform__status', cform), btn = $('button', cform);
+    cform.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const f = new FormData(cform), contact = String(f.get('contact')).trim();
+      const digits = contact.replace(/\D/g, '').length;
+      if (!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) || (/^\+?[\d\s().-]+$/.test(contact) && digits >= 7 && digits <= 15))) {
+        status.textContent = 'Please enter a valid email or phone number.'; return;
+      }
+      btn.disabled = true; status.textContent = 'Sending…';
+      try {
+        const res = await fetch(CONTACT_ENDPOINT, { method: 'POST', signal: AbortSignal.timeout?.(15000), body: new URLSearchParams({ contact, message: String(f.get('message')), website: String(f.get('website')), page: location.pathname + location.search }) });
+        if (!(await res.json()).ok) throw new Error('not ok');
+        cform.reset(); status.textContent = "Thanks, I'll get back to you.";
+        window.umami && window.umami.track('contact-form');
+      } catch { status.textContent = "That didn't send. Please use WhatsApp or email above instead."; }
+      btn.disabled = false;
+    });
   }
 
   /* ---------- boot ---------- */

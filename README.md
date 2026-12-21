@@ -7,7 +7,7 @@
 <h1>Manish Agrawal · Portfolio</h1>
 
 <p><b>A hand-built portfolio for a Senior Mobile &amp; Software Developer.</b><br />
-No framework, no build step, no third-party requests. Just HTML, CSS, vanilla JavaScript and raw WebGL.</p>
+No framework, no build step. Just HTML, CSS, vanilla JavaScript and raw WebGL.</p>
 
 <p>
   <a href="https://www.manishagrawal.com.np"><img alt="Live site" src="https://img.shields.io/badge/live-manishagrawal.com.np-2340ff?style=for-the-badge&labelColor=0b0d12" /></a>
@@ -95,10 +95,10 @@ Go to **http://localhost:5280** in your browser.
 <td width="50%" valign="top">
 
 ### 🔒 Private and secure
-- **Zero third-party requests.** Fonts, icons and Lenis are all self-hosted.
+- **Self-hosted** fonts, icons and libraries. The only outside requests are analytics events and contact-form messages.
 - **Strict CSP** with no inline scripts or styles; the 404 page uses hashes.
 - HSTS, `X-Frame-Options`, `nosniff` and a tight `Permissions-Policy`.
-- **Cookie-free** Vercel Web Analytics, so no consent banner is needed.
+- **Cookie-free** analytics that also counts contact taps (WhatsApp, email, call, résumé).
 
 </td>
 <td width="50%" valign="top">
@@ -114,9 +114,10 @@ Go to **http://localhost:5280** in your browser.
 <tr>
 <td width="50%" valign="top">
 
-### 🤖 "Ask my AI" chat
+### 🤖 "Ask about me" chat
 - Answers questions about Manish's work, skills and products, right in the browser.
 - No server and no API key: it matches the question against a built-in résumé knowledge base.
+- Questions it can't answer can be sent to Manish by WhatsApp or email in one tap.
 - Sanitised output, links limited to an allowlist, history kept only in the visitor's browser.
 
 </td>
@@ -124,7 +125,7 @@ Go to **http://localhost:5280** in your browser.
 
 ### ✍️ Blog
 - Static article pages with copy buttons on code, stacked tables on phones and print styles.
-- First post: [Connect a .com.np domain to Vercel with Cloudflare DNS](https://www.manishagrawal.com.np/blog/com-np-domain-vercel-cloudflare/).
+- Posts: [Google Play trader status](https://www.manishagrawal.com.np/blog/google-play-trader-status-address/) and [.com.np domain to Vercel with Cloudflare DNS](https://www.manishagrawal.com.np/blog/com-np-domain-vercel-cloudflare/).
 
 </td>
 </tr>
@@ -137,15 +138,18 @@ Go to **http://localhost:5280** in your browser.
 ```text
 .
 ├── .github/workflows/pages.yml   # Publishes site/ to GitHub Pages on push to main
+├── tools/contact-sheet.gs        # Google Apps Script behind the contact form
+├── tests/                        # node --test
 └── site/                         # Everything that gets deployed
     ├── index.html                # The portfolio (single page)
     ├── styles.css                # All portfolio styles and design tokens
     ├── 404.html                  # Self-contained error page (CSP hashes)
     ├── js/
-    │   ├── main.js               # Loader, Lenis, reveals, nav, cursor, analytics
+    │   ├── main.js               # Loader, Lenis, reveals, nav, cursor, contact form
     │   ├── hero-gl.js            # Liquid-glass hero shader (raw WebGL)
     │   ├── ripple.js             # Ripple effect on app screenshots (WebGL)
-    │   └── chat.js               # "Ask my AI" widget and built-in résumé engine
+    │   ├── analytics.js          # Umami analytics and contact-tap events
+    │   └── chat.js               # "Ask about me" widget and built-in résumé engine
     ├── blog/                     # Blog index, shared blog.css/blog.js, one folder per post
     ├── p/                        # Share-preview pages for SnookBill and MyRentLoop
     ├── assets/                   # Images, icon sprite, résumé PDF, share images
@@ -194,6 +198,15 @@ cd site && npx vercel deploy --prod
 For GitHub Pages, run the **Deploy to GitHub Pages** workflow from the Actions tab.
 
 </details>
+
+<br />
+
+## 📈 Analytics and contact form
+
+- **Umami** counts visits and contact taps, only on the real domain. Reports are at [cloud.umami.is](https://cloud.umami.is); the Website ID is `UMAMI_ID` in `site/js/analytics.js`.
+- **The contact form** saves to a Google Sheet and sends an email, up to 4 messages an hour (Gmail allows 100 script emails a day). Its script is `tools/contact-sheet.gs` (setup steps at the top) and its `/exec` URL is `CONTACT_ENDPOINT` in `site/js/main.js`. Editing the file here changes nothing until you paste it into Apps Script and deploy a new version.
+
+To see which application or proposal brought a visit, share a coded link such as `https://www.manishagrawal.com.np/?utm_source=apply&utm_campaign=p07` and keep a private list of who each code is for. Never put a person's name in the link.
 
 <br />
 

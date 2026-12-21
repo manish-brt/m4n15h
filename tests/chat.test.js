@@ -1,4 +1,4 @@
-// Checks the "Ask my AI" answer engine (site/js/chat.js). Run from the repo root: node --test
+// Checks the "Ask about me" answer engine (site/js/chat.js). Run from the repo root: node --test
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const localAnswer = require('../site/js/chat.js');
@@ -24,8 +24,26 @@ const cases = [
   ['What are his soft skills?', 'Soft skills'],
   ['What is his work experience?', 'Career timeline'],
   ['Show me his projects', 'Client work'],
+  ['What are his rates?', 'Send this question'],
+  ['What is the capital of Peru?', 'Send this question'],
+  ['How can I hire him?', 'Send this question'],
+  ['What is the price of MyRentLoop?', 'free for up to 2 units'],
+  ['How much does SnookBill cost?', '14-day free trial'],
+  ['What are your rates to build an app like SnookBill?', 'Send this question'],
+  ['Can he build an iOS app?', 'Android and iOS'],
+  ['Does he work with Firebase?', 'Native Android'],
+  ['Is he open to remote work?', 'open to opportunities'],
+  ['Where has he worked?', 'Career timeline'],
+  ['Where is he from?', 'works with teams remotely'],
 ];
 
 for (const [q, want] of cases) {
   test(q, () => assert.ok(localAnswer(q).includes(want), `got: ${localAnswer(q).slice(0, 80)}`));
 }
+
+test('normal answers have no hand-off', () => assert.ok(!localAnswer('What is SnookBill?').includes('Send this question')));
+test('untrusted question never appears raw', () => {
+  const out = localAnswer('<img src=x onerror=alert(1)>" what\'s his rate?');
+  assert.ok(out.includes('Send this question') && !out.includes('<img') && !/href="[^"]*"[^>]*"[^>]*onerror/.test(out) && !out.includes('onerror=alert'));
+});
+test('lone surrogate does not throw', () => assert.doesNotThrow(() => localAnswer('his rate? \ud83d')));

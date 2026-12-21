@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://gateway.umami.is; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Blog · Manish Agrawal</title>
   <meta name="description" content="Practical guides from Manish Agrawal, a Senior Mobile & Software Developer: deployment, domains, Android, cross-platform and full-stack web, written from real projects." />
@@ -20,7 +20,7 @@
   <link rel="icon" href="../assets/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png" />
   <link rel="preload" href="../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="blog.css?v=202611301700" />
+  <link rel="stylesheet" href="blog.css?v=202612211700" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -31,6 +31,7 @@
     "inLanguage": "en",
     "author": { "@type": "Person", "@id": "https://www.manishagrawal.com.np/#person", "name": "Manish Agrawal", "url": "https://www.manishagrawal.com.np/" },
     "blogPost": [
+      { "@type": "BlogPosting", "headline": "Google Play Will Show Your Address and Phone Number: What to Do Before 1 February 2027", "url": "https://www.manishagrawal.com.np/blog/google-play-trader-status-address/", "datePublished": "2026-12-21T17:00:00+05:45" },
       { "@type": "BlogPosting", "headline": "Connect a .com.np Domain to Vercel with Cloudflare DNS (2026 Guide)", "url": "https://www.manishagrawal.com.np/blog/com-np-domain-vercel-cloudflare/", "datePublished": "2026-11-30T09:00:00+05:45" }
     ]
   }
@@ -57,6 +58,12 @@
     </header>
 
     <div class="list">
+      <a class="card" href="google-play-trader-status-address/">
+        <span class="mono"><time datetime="2026-12-21">21 Dec 2026</time> · Android · 4 min read</span>
+        <h2>Google Play will show your address: what to do before 1 February 2027</h2>
+        <p>Every Play Console account must declare trader or non-trader. Who counts, what becomes public on 1 March, how to declare, and how to keep your home address private, with official sources.</p>
+        <span class="more mono">Read the guide →</span>
+      </a>
       <a class="card" href="com-np-domain-vercel-cloudflare/">
         <span class="mono"><time datetime="2026-11-30">30 Nov 2026</time> · Deployment · 8 min read</span>
         <h2>Connect a .com.np domain to Vercel with Cloudflare DNS</h2>
@@ -70,5 +77,6 @@
     <span>© 2026 Manish Agrawal</span>
     <a href="../">Portfolio ↗</a>
   </footer>
+  <script src="../js/analytics.js?v=202612211600" defer></script>
 </body>
 </html>
