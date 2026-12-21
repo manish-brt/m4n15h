@@ -19,4 +19,5 @@
 - DoctorHippo, Univox Community, Let's Laundry, Carzeva, Pashuchikitsa, Celebrity App, Spark Educorp, LeaseKey
 
 ## Writing
+- [Google Play trader status: what to do before 1 February 2027](https://www.manishagrawal.com.np/blog/google-play-trader-status-address/): who must declare, what becomes public on 1 March 2027, how to declare in Play Console, and options for keeping a home address private
 - [Connect a .com.np domain to Vercel with Cloudflare DNS (2026)](https://www.manishagrawal.com.np/blog/com-np-domain-vercel-cloudflare/): register.com.np nameservers, current Vercel DNS records kept DNS-only, www primary with 308 apex redirect, SSL checks, null SPF/DMARC, Google Search Console, Bing Webmaster Tools, Vercel Web Analytics

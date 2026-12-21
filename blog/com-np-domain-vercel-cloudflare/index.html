@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://gateway.umami.is; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <title>Connect a .com.np Domain to Vercel with Cloudflare DNS (2026 Guide) · Manish Agrawal</title>
   <meta name="description" content="Step-by-step 2026 guide to pointing a free .com.np domain at Vercel using Cloudflare DNS: register.com.np nameservers, exact records, www vs apex, SSL, redirect loops, Search Console, Bing and analytics." />
@@ -32,7 +32,7 @@
   <link rel="icon" href="../../assets/favicon-32.png" sizes="32x32" type="image/png" />
   <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
   <link rel="preload" href="../../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="../blog.css?v=202611301700" />
+  <link rel="stylesheet" href="../blog.css?v=202612211700" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -63,9 +63,9 @@
       {
         "@type": "FAQPage",
         "mainEntity": [
-          {"@type": "Question", "name": "Is a .com.np domain free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. A .com.np domain is registered free of charge through register.com.np, run by Mercantile Communications, the .np registry. Applications are reviewed by hand before approval."}},
-          {"@type": "Question", "name": "Which Vercel DNS values should I use, 76.76.21.21 or 216.198.79.1?", "acceptedAnswer": {"@type": "Answer", "text": "Use exactly what your Vercel project's Domains page shows. New projects show the 216.198.79.x range and per-project CNAMEs; 76.76.21.21 comes from older guides."}},
-          {"@type": "Question", "name": "How do I add a subdomain like app.example.com.np?", "acceptedAnswer": {"@type": "Answer", "text": "Add it in the Vercel project, then create the CNAME Vercel shows in Cloudflare, set to DNS only. It usually verifies within minutes."}},
+          {"@type": "Question", "name": "Is a .com.np domain really free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Registering through register.com.np costs nothing. You only wait for the manual review."}},
+          {"@type": "Question", "name": "76.76.21.21 or 216.198.79.1?", "acceptedAnswer": {"@type": "Answer", "text": "Use whatever your own Vercel Domains page shows. New projects get the 216.198.79.x range and per-project CNAMEs. 76.76.21.21 comes from older guides."}},
+          {"@type": "Question", "name": "How do I add a subdomain like app.example.com.np?", "acceptedAnswer": {"@type": "Answer", "text": "Add it in the Vercel project, then create the CNAME that Vercel shows in Cloudflare, set to DNS only. It usually verifies within minutes."}},
           {"@type": "Question", "name": "Will moving from vercel.app hurt my SEO?", "acceptedAnswer": {"@type": "Answer", "text": "No, as long as you use a 308 redirect and update your canonical URLs. The redirect passes the old URL's ranking to the new address."}}
         ]
       }
@@ -295,6 +295,10 @@ server: Vercel</span></pre>
           <li>The domain is imported into Bing, and analytics returns 200</li>
         </ul>
 
+        <div class="note" id="help">
+          <p><b>Stuck on a step?</b> <a href="https://wa.me/919565408829?text=Hi%20Manish%2C%20I%20read%20your%20.com.np%20guide%20and%20I%27m%20stuck%20on%20" target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a> and tell me your domain and which step isn't working.</p>
+        </div>
+
         <hr />
         <h3>References</h3>
         <ul>
@@ -319,5 +323,6 @@ server: Vercel</span></pre>
     <a href="../../">Portfolio ↗</a>
   </footer>
   <script src="../blog.js?v=202611301700" defer></script>
+  <script src="../../js/analytics.js?v=202612211600" defer></script>
 </body>
 </html>
