@@ -10,6 +10,11 @@
   doc.classList.add('js');
   if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
   if (!location.hash) window.scrollTo(0, 0);
+  // Back/forward: return to where the visitor was. The pinned section changes the page height after load, so the browser cannot restore it itself.
+  let backY = 0;
+  const navEntry = performance.getEntriesByType('navigation')[0];
+  try { if (navEntry && navEntry.type === 'back_forward') backY = +sessionStorage.getItem('home-y') || 0; } catch { /* storage blocked: start at the top */ }
+  window.addEventListener('pagehide', () => { try { sessionStorage.setItem('home-y', window.scrollY); } catch { /* storage blocked */ } });
 
   /* copy-to-clipboard buttons */
   document.addEventListener('click', async (e) => {
@@ -27,10 +32,12 @@
   /* letter roll: wrap characters (text only, built with DOM APIs) */
   $$('[data-roll]').forEach((el) => {
     const text = el.textContent; el.textContent = ''; el.classList.add('roll');
-    el.setAttribute('aria-label', text);
+    // The plain text stays for screen readers and search engines (aria-label is not valid on a plain span).
+    // The animated letters are drawn by CSS from data-c and hidden from assistive tech.
+    const sr = document.createElement('span'); sr.className = 'sr-only'; sr.textContent = text; el.appendChild(sr);
     [...text].forEach((c, i) => {
       const s = document.createElement('span');
-      s.className = 'ch'; s.textContent = c; s.dataset.c = c; s.style.setProperty('--i', i); s.setAttribute('aria-hidden', 'true');
+      s.className = 'ch'; s.dataset.c = c; s.style.setProperty('--i', i); s.setAttribute('aria-hidden', 'true');
       el.appendChild(s);
     });
   });
@@ -74,7 +81,7 @@
   const loader = $('.loader'), lNum = $('.loader__num'), lBar = $('.loader__bar i');
   function runLoader() {
     return new Promise((resolve) => {
-      if (reduce) return resolve();
+      if (reduce || backY) return resolve();
       const start = performance.now(), min = 520;
       let ready = false;
       const fonts = document.fonts ? document.fonts.ready : Promise.resolve();
@@ -107,6 +114,7 @@
     const id = a.getAttribute('href'); if (id.length < 2) return;
     const el = document.getElementById(id.slice(1)); if (!el) return;
     e.preventDefault(); closeMenu(); scrollToEl(el);
+    el.tabIndex = -1; el.focus({ preventScroll: true });           // keyboard and screen-reader users continue from the section they jumped to
     history.replaceState(null, '', id === '#top' ? location.pathname + location.search : id);
   }));
 
@@ -129,7 +137,7 @@
     if (!a) { pill.style.opacity = 0; return; }
     pill.style.opacity = 1; pill.style.width = a.offsetWidth + 'px'; pill.style.transform = `translateX(${a.offsetLeft}px)`;
   }
-  const sectionToLink = { about: 'about', experience: 'experience', skills: 'skills', work: 'work', blog: 'blog', education: 'blog', contact: 'contact' };
+  const sectionToLink = { about: 'about', experience: 'experience', skills: 'skills', work: 'work', blog: 'blog', contact: 'contact' };
 
   /* ---------- reveal on view ---------- */
   const io = new IntersectionObserver((entries) => entries.forEach((en) => {
@@ -180,7 +188,7 @@
     onScroll();
   }
   let lastY = 0, ticking = false, lastN = -1, lastHeroK = -1, lastRail = -1, navHidden = false;
-  let fabMini = false, lastHw = -1, lastHwI = -1, lastSidx = null, sidxOn = false, sidxDark = false;
+  let lastHw = -1, lastHwI = -1, lastSidx = null, sidxOn = false, sidxDark = false;
   function update() {
     ticking = false;
     const y = window.scrollY, vh = L.vh;
@@ -192,9 +200,6 @@
       if (hide !== navHidden) { navHidden = hide; nav.classList.toggle('is-hidden', hide); }
     }
     lastY = y;
-    // chat button: full pill in the hero, orb only further down (CSS applies it on phones)
-    const mini = y > vh * .5;
-    if (mini !== fabMini) { fabMini = mini; body.classList.toggle('fab-mini', mini); }
     // active section from cached offsets
     let curId = L.secs.length ? L.secs[0].id : '';
     for (const s of L.secs) if (s.top - y < vh * .45) curId = s.id;
@@ -429,8 +434,7 @@
       });
       requestAnimationFrame(band);
     }
-    const startBand = () => { fill(); requestAnimationFrame(band); };
-    (document.fonts ? document.fonts.ready : Promise.resolve()).then(startBand);
+    (document.fonts ? document.fonts.ready : Promise.resolve()).then(fill);   // the observer above starts the loop
     let fr, fw = window.innerWidth; window.addEventListener('resize', () => { if (window.innerWidth === fw) return; fw = window.innerWidth; clearTimeout(fr); fr = setTimeout(fill, 250); });
   }
 
@@ -455,7 +459,7 @@
       }
       btn.disabled = true; status.textContent = 'Sending…';
       try {
-        const res = await fetch(CONTACT_ENDPOINT, { method: 'POST', signal: AbortSignal.timeout?.(15000), body: new URLSearchParams({ contact, message: String(f.get('message')), website: String(f.get('website')), page: location.pathname + location.search }) });
+        const res = await fetch(CONTACT_ENDPOINT, { method: 'POST', signal: AbortSignal.timeout?.(15000), body: new URLSearchParams({ contact, message: String(f.get('message')), hp: String(f.get('hp')), page: location.pathname + location.search }) });
         if (!(await res.json()).ok) throw new Error('not ok');
         cform.reset(); status.textContent = "Thanks, I'll get back to you.";
         window.umami && window.umami.track('contact-form');
@@ -476,9 +480,11 @@
       $$('.hero .ln > span').forEach((s, i) => s.style.setProperty('--d', 60 + i * 80));
       $('.hero__title').classList.add('in');
       if (!reduce) $$('[data-count]').forEach(countUp);
+      measure();                                                   // first: the pinned section changes the page height
+      if (lenis) lenis.resize();                                   // Lenis caches the page height and would clamp the jump to the old one
       const target = location.hash && document.getElementById(location.hash.slice(1));
-      if (target) { if (lenis) lenis.scrollTo(target, { immediate: true, offset: -8 }); else target.scrollIntoView(); }
-      measure();
+      if (backY) { if (lenis) lenis.scrollTo(backY, { immediate: true }); else window.scrollTo(0, backY); }
+      else if (target) { if (lenis) lenis.scrollTo(target, { immediate: true, offset: -8 }); else target.scrollIntoView(); }
     });
     setTimeout(() => loader.remove(), 1000);
   });

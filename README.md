@@ -11,7 +11,6 @@ No framework, no build step. Just HTML, CSS, vanilla JavaScript and raw WebGL.</
 
 <p>
   <a href="https://www.manishagrawal.com.np"><img alt="Live site" src="https://img.shields.io/badge/live-manishagrawal.com.np-2340ff?style=for-the-badge&labelColor=0b0d12" /></a>
-  <a href="https://manish-brt.github.io/m4n15h/"><img alt="GitHub Pages mirror" src="https://img.shields.io/badge/mirror-GitHub%20Pages-18c4ff?style=for-the-badge&labelColor=0b0d12" /></a>
 </p>
 
 <p>
@@ -137,8 +136,8 @@ Go to **http://localhost:5280** in your browser.
 
 ```text
 .
-├── .github/workflows/pages.yml   # Publishes site/ to GitHub Pages on push to main
 ├── tools/contact-sheet.gs        # Google Apps Script behind the contact form
+├── tools/resume.html             # Source of the résumé PDF (print to site/assets/ with Chrome)
 ├── tests/                        # node --test
 └── site/                         # Everything that gets deployed
     ├── index.html                # The portfolio (single page)
@@ -150,7 +149,8 @@ Go to **http://localhost:5280** in your browser.
     │   ├── ripple.js             # Ripple effect on app screenshots (WebGL)
     │   ├── analytics.js          # Umami analytics and contact-tap events
     │   └── chat.js               # "Ask about me" widget and built-in résumé engine
-    ├── blog/                     # Blog index, shared blog.css/blog.js, one folder per post
+    ├── blog/                     # Blog index, feed.xml, shared blog.css/blog.js, one folder per post
+    ├── work/                     # Case-study pages (they reuse blog.css), one folder per project
     ├── p/                        # Share-preview pages for SnookBill and MyRentLoop
     ├── assets/                   # Images, icon sprite, résumé PDF, share images
     ├── fonts/                    # Self-hosted Geist and Geist Mono
@@ -164,12 +164,11 @@ Go to **http://localhost:5280** in your browser.
 
 ## 🚀 Deployment
 
-Pushing to `main` deploys the site to both hosts automatically whenever something in `site/` changes.
+Pushing to `main` deploys the site automatically whenever something in `site/` changes.
 
 | Host | URL | How it deploys |
 | --- | --- | --- |
 | **Vercel** (primary) | [www.manishagrawal.com.np](https://www.manishagrawal.com.np) | Git-connected, Root Directory `site`. Other branches get preview URLs; commits that don't touch `site/` are skipped. |
-| **GitHub Pages** (mirror) | [manish-brt.github.io/m4n15h](https://manish-brt.github.io/m4n15h/) | [`pages.yml`](.github/workflows/pages.yml) copies `site/` to `gh-pages`, leaving out Vercel-only files. |
 
 <details>
 <summary><b>Domain and DNS setup</b></summary>
@@ -195,8 +194,6 @@ The whole setup is written up step by step in the [blog post](https://www.manish
 cd site && npx vercel deploy --prod
 ```
 
-For GitHub Pages, run the **Deploy to GitHub Pages** workflow from the Actions tab.
-
 </details>
 
 <br />
@@ -204,7 +201,7 @@ For GitHub Pages, run the **Deploy to GitHub Pages** workflow from the Actions t
 ## 📈 Analytics and contact form
 
 - **Umami** counts visits and contact taps, only on the real domain. Reports are at [cloud.umami.is](https://cloud.umami.is); the Website ID is `UMAMI_ID` in `site/js/analytics.js`.
-- **The contact form** saves to a Google Sheet and sends an email, up to 4 messages an hour (Gmail allows 100 script emails a day). Its script is `tools/contact-sheet.gs` (setup steps at the top) and its `/exec` URL is `CONTACT_ENDPOINT` in `site/js/main.js`. Editing the file here changes nothing until you paste it into Apps Script and deploy a new version.
+- **The contact form** saves to a Google Sheet and sends an email. It emails the first 4 messages each hour (Gmail allows 100 script emails a day) and still saves up to 60; later rows are marked `New (no email)`. Its script is `tools/contact-sheet.gs` (setup steps at the top) and its `/exec` URL is `CONTACT_ENDPOINT` in `site/js/main.js`. Editing the file here changes nothing until you paste it into Apps Script and deploy a new version.
 
 To see which application or proposal brought a visit, share a coded link such as `https://www.manishagrawal.com.np/?utm_source=apply&utm_campaign=p07` and keep a private list of who each code is for. Never put a person's name in the link.
 
@@ -214,7 +211,7 @@ To see which application or proposal brought a visit, share a coded link such as
 
 1. Copy `site/blog/com-np-domain-vercel-cloudflare/` to `site/blog/<your-slug>/`, and edit the content, title, meta tags and JSON-LD.
 2. Add a card for it to `site/blog/index.html` and to the `#blog` section of `site/index.html`.
-3. Add its URL to `site/sitemap.xml` and `site/llms.txt`.
+3. Add its URL to `site/sitemap.xml` and `site/llms.txt`, and an `<item>` (plus a new `lastBuildDate`) to `site/blog/feed.xml`.
 4. Create a 1200 × 630 share image in `site/assets/`.
 5. After deploying, request indexing in Search Console and submit the URL in Bing.
 

@@ -49,48 +49,59 @@
       gl_FragColor = vec4(col, 1.);
     }`;
 
-  function sh(type, src) { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return gl.getShaderParameter(s, gl.COMPILE_STATUS) ? s : null; }
-  const v = sh(gl.VERTEX_SHADER, vs), f = sh(gl.FRAGMENT_SHADER, fs);
-  if (!v || !f) { canvas.remove(); return; }
-  const pr = gl.createProgram(); gl.attachShader(pr, v); gl.attachShader(pr, f); gl.linkProgram(pr);
-  if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { canvas.remove(); return; }
-  gl.useProgram(pr);
-  const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
-  gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
-  const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
-  const U = { res: gl.getUniformLocation(pr, 'uRes'), time: gl.getUniformLocation(pr, 'uTime'), mouse: gl.getUniformLocation(pr, 'uMouse'), mob: gl.getUniformLocation(pr, 'uMob') };
+  // Compile and link without asking for the result straight away: asking blocks the page until the driver
+  // is done. With KHR_parallel_shader_compile we poll instead; without it this behaves as before.
+  const par = gl.getExtension('KHR_parallel_shader_compile');
+  const pr = gl.createProgram();
+  [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]].forEach(([type, src]) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(pr, s); });
+  gl.linkProgram(pr);
+  canvas.style.opacity = 0;                                        // an undrawn canvas is black: show it once it has painted
+  (function ready() {
+    if (par && !gl.getProgramParameter(pr, par.COMPLETION_STATUS_KHR)) { requestAnimationFrame(ready); return; }
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { canvas.remove(); return; }   // also false when a shader failed to compile
+    init();
+  })();
 
-  let W = 0, H = 0, scale = 0.45, quality = 1, slow = 0;
-  function resize() {
-    const r = canvas.getBoundingClientRect();
-    scale = Math.min(quality, r.width < 820 ? 0.4 : 0.45);
-    W = Math.max(1, Math.round(r.width * scale)); H = Math.max(1, Math.round(r.height * scale));
-    canvas.width = W; canvas.height = H; gl.viewport(0, 0, W, H);
-    gl.uniform2f(U.res, W, H); gl.uniform1f(U.mob, r.width < 820 ? 1 : 0);
-    draw();
+  function init() {
+    gl.useProgram(pr);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    const U = { res: gl.getUniformLocation(pr, 'uRes'), time: gl.getUniformLocation(pr, 'uTime'), mouse: gl.getUniformLocation(pr, 'uMouse'), mob: gl.getUniformLocation(pr, 'uMob') };
+
+    let W = 0, H = 0, scale = 0.45, quality = 1, slow = 0;
+    function resize() {
+      const r = canvas.getBoundingClientRect();
+      scale = Math.min(quality, r.width < 820 ? 0.4 : 0.45);
+      W = Math.max(1, Math.round(r.width * scale)); H = Math.max(1, Math.round(r.height * scale));
+      canvas.width = W; canvas.height = H; gl.viewport(0, 0, W, H);
+      gl.uniform2f(U.res, W, H); gl.uniform1f(U.mob, r.width < 820 ? 1 : 0);
+      draw();
+    }
+    const mouse = { x: .45, y: .15, tx: .45, ty: .15 };
+    window.addEventListener('pointermove', (e) => {
+      const r = canvas.getBoundingClientRect();
+      mouse.tx = (e.clientX - r.left - r.width / 2) / r.height;
+      mouse.ty = -(e.clientY - r.top - r.height / 2) / r.height;
+    }, { passive: true });
+
+    let t = Math.random() * 100, last = performance.now(), visible = true, running = false;
+    function draw() { gl.uniform1f(U.time, t); gl.uniform2f(U.mouse, mouse.x, mouse.y); gl.drawArrays(gl.TRIANGLES, 0, 3); }
+    function frame(now) {
+      if (!visible || document.hidden) { running = false; return; }
+      const raw = now - last;
+      const dt = Math.min(.05, raw / 1000); last = now; t += dt;
+      // adaptive quality: if frames are consistently slow, render at a lower resolution
+      if (raw > 0 && raw < 200) { slow = slow * .95 + (raw > 22 ? 1 : 0) * .05; if (slow > .6 && quality > .3) { quality = .3; slow = 0; resize(); } }
+      mouse.x += (mouse.tx - mouse.x) * .06; mouse.y += (mouse.ty - mouse.y) * .06;
+      draw(); requestAnimationFrame(frame);
+    }
+    function start() { if (reduce || running) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
+
+    new IntersectionObserver(([e]) => { visible = e.intersectionRatio > .15; if (visible) start(); }, { threshold: [0, .15, .3] }).observe(canvas);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
+    let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 150); }, { passive: true });
+    resize(); start();
+    canvas.style.opacity = '';
   }
-  const mouse = { x: .45, y: .15, tx: .45, ty: .15 };
-  window.addEventListener('pointermove', (e) => {
-    const r = canvas.getBoundingClientRect();
-    mouse.tx = (e.clientX - r.left - r.width / 2) / r.height;
-    mouse.ty = -(e.clientY - r.top - r.height / 2) / r.height;
-  }, { passive: true });
-
-  let t = Math.random() * 100, last = performance.now(), visible = true, running = false;
-  function draw() { gl.uniform1f(U.time, t); gl.uniform2f(U.mouse, mouse.x, mouse.y); gl.drawArrays(gl.TRIANGLES, 0, 3); }
-  function frame(now) {
-    if (!visible || document.hidden) { running = false; return; }
-    const raw = now - last;
-    const dt = Math.min(.05, raw / 1000); last = now; t += dt;
-    // adaptive quality: if frames are consistently slow, render at a lower resolution
-    if (raw > 0 && raw < 200) { slow = slow * .95 + (raw > 22 ? 1 : 0) * .05; if (slow > .6 && quality > .3) { quality = .3; slow = 0; resize(); } }
-    mouse.x += (mouse.tx - mouse.x) * .06; mouse.y += (mouse.ty - mouse.y) * .06;
-    draw(); requestAnimationFrame(frame);
-  }
-  function start() { if (reduce || running) return; running = true; last = performance.now(); requestAnimationFrame(frame); }
-
-  new IntersectionObserver(([e]) => { visible = e.intersectionRatio > .15; if (visible) start(); }, { threshold: [0, .15, .3] }).observe(canvas);
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) start(); });
-  let rt; window.addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(resize, 150); }, { passive: true });
-  resize(); start();
 })();

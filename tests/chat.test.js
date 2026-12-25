@@ -13,7 +13,7 @@ const cases = [
   ['Did he manage a team?', 'mentored a team of 3'],
   ['Where is his résumé?', 'download Manish'],
   ['Can I get his resume?', 'download Manish'],
-  ['How many downloads did Saral get?', '10L+'],
+  ['How many downloads did Saral get?', '1M+'],
   ['Any blog posts?', 'Latest post'],
   ['What is his salary?', "isn't in Manish's resume"],
   ['What are his rates?', "isn't in Manish's resume"],
@@ -32,9 +32,17 @@ const cases = [
   ['What are your rates to build an app like SnookBill?', 'Send this question'],
   ['Can he build an iOS app?', 'Android and iOS'],
   ['Does he work with Firebase?', 'Native Android'],
-  ['Is he open to remote work?', 'open to opportunities'],
+  ['Is he open to remote work?', 'works remotely'],
+  ['Are you available for freelance work?', 'open to freelance projects'],
+  ['Are you available for freelance work?', 'Send this question'],
+  ['Do you take part-time or contract roles?', 'part-time or contract work'],
+  ['What is his notice period?', 'ask him directly'],
+  ['What are you doing now?', 'Founder & Full-stack Developer'],
+  ['What time zone does he work in?', 'across time zones'],
+  ['Show me his projects', 'work/saral-app/'],
   ['Where has he worked?', 'Career timeline'],
-  ['Where is he from?', 'works with teams remotely'],
+  ['Where is he from?', 'location private'],
+  ['Where are you based?', 'works remotely with teams'],
 ];
 
 for (const [q, want] of cases) {

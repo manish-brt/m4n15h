@@ -69,10 +69,36 @@ test('email keeps the message as typed', () => {
   assert.ok(mails[0][2].includes('\n\n- I need an app'));
 });
 
-test('a flood stops at the hourly limit', () => {
+test('past the email cap, rows are saved without an email', () => {
   const { rows, mails, post } = load();
-  for (let i = 0; i < 4; i++) assert.equal(post({ contact: 'a@b.com' }).ok, true);
-  assert.equal(post({ contact: 'a@b.com' }).ok, false);
-  assert.equal(rows.length, 5); // header + 4
+  for (let i = 0; i < 5; i++) assert.equal(post({ contact: 'a@b.com' }).ok, true);
+  assert.equal(rows.length, 6); // header + 5
+  assert.deepEqual(rows.slice(1).map((r) => r[4]), ['New', 'New', 'New', 'New', 'New (no email)']);
   assert.equal(mails.length, 4);
+});
+
+test('a flood stops at the hourly row limit', () => {
+  const { rows, mails, post } = load();
+  for (let i = 0; i < 60; i++) assert.equal(post({ contact: 'a@b.com' }).ok, true);
+  assert.equal(post({ contact: 'a@b.com' }).ok, false);
+  assert.equal(rows.length, 61); // header + 60
+  assert.equal(mails.length, 4);
+});
+
+test('the hp honeypot is not saved', () => {
+  const { rows, mails, post } = load();
+  assert.equal(post({ contact: 'a@b.com', hp: 'spam.com' }).ok, true);
+  assert.equal(rows.length, 0);
+  assert.equal(mails.length, 0);
+});
+
+test('honeypot posts do not use up the hourly limit', () => {
+  const { rows, mails, post } = load();
+  for (let i = 0; i < 50; i++) {
+    post({ contact: 'a@b.com', hp: 'x' });
+    post({ contact: 'a@b.com', website: 'x' });
+  }
+  assert.equal(post({ contact: 'a@b.com' }).ok, true);
+  assert.equal(rows[1][4], 'New');
+  assert.equal(mails.length, 1);
 });

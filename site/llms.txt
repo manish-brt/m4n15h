@@ -1,23 +1,32 @@
 # Manish Agrawal
 
-> Senior Mobile & Software Developer with 7 years of experience: native Android (Kotlin, Jetpack Compose), cross-platform (Ionic, React Native, Flutter, Kotlin Multiplatform) and full-stack web (Next.js, React, Hono, PostgreSQL). Builder of SnookBill and MyRentLoop. Open to opportunities.
+> Senior Mobile & Software Developer with 7 years of experience: native Android (Kotlin, Jetpack Compose), cross-platform (Ionic, React Native, Flutter, Kotlin Multiplatform) and full-stack web (Next.js, React, Hono, PostgreSQL). Founder of SnookBill and MyRentLoop. Open to freelance projects, part-time or contract work and full-time roles, working remotely across time zones.
+
+## Quick answers
+- Who: Manish Agrawal, Senior Mobile & Software Developer. Since May 2025, Founder & Full-stack Developer of his own SaaS products, SnookBill and MyRentLoop.
+- Available for: freelance projects, part-time or contract work, and full-time roles.
+- Works: remotely, with teams across time zones. Has shipped apps with teams in Delhi, Gurugram and Kathmandu.
+- Builds: native Android apps in Kotlin; Android and iOS apps from one codebase with React Native, Flutter or Ionic; full-stack web apps and PWAs with Next.js, React and PostgreSQL. Also takes over apps that are already live to improve performance or add features.
+- Shipped: more than 10 apps, including the Saral Android app (1M+ downloads, 10K+ daily active users) and the Plastic Bank apps for Android and iOS.
+- Contact: manish.agrawal.np@gmail.com, WhatsApp +91 95654 08829 or +977 980 700 0251, or the form at https://www.manishagrawal.com.np/#contact
 
 ## Links
-- [Portfolio](https://www.manishagrawal.com.np/): experience, skills, projects, education, contact
+- [Portfolio](https://www.manishagrawal.com.np/): experience, skills, projects, services, education, contact
 - [Résumé (PDF)](https://www.manishagrawal.com.np/assets/Manish-Agrawal-Resume.pdf)
 - [GitHub](https://github.com/manish-brt)
 - [LinkedIn](https://www.linkedin.com/in/manish-agrawal/)
 - [Stack Overflow](https://stackoverflow.com/users/12272522/manish)
 
 ## Products
-- [SnookBill](https://snookbill.com): billing and club management for snooker and pool clubs, gaming zones and futsal courts in Nepal and India (Next.js, React, PostgreSQL, PWA)
-- [MyRentLoop](https://myrentloop.com): rent, meter and bill manager for landlords in Nepal, with owner and tenant apps (React, Hono, PostgreSQL, offline-first PWA)
+- [SnookBill](https://snookbill.com): billing and club management for snooker and pool clubs, gaming zones and futsal courts in Nepal and India (Next.js, React, PostgreSQL, PWA). [Case study](https://www.manishagrawal.com.np/work/snookbill/)
+- [MyRentLoop](https://myrentloop.com): rent, meter and bill manager for landlords in Nepal, with owner and tenant apps (React, Hono, PostgreSQL, offline-first PWA). [Case study](https://www.manishagrawal.com.np/work/myrentloop/)
 
 ## Selected client work
-- Saral App (Android, Kotlin): 10L+ downloads, 10K+ daily active users
-- Plastic Bank (Ionic React + Capacitor, Android and iOS): 10K+ Android downloads
+- [Saral App](https://www.manishagrawal.com.np/work/saral-app/) (Android, Kotlin): 1M+ downloads, 10K+ daily active users
+- [Plastic Bank](https://www.manishagrawal.com.np/work/plastic-bank/) (Ionic React + Capacitor, Android and iOS): 10K+ Android downloads
 - DoctorHippo, Univox Community, Let's Laundry, Carzeva, Pashuchikitsa, Celebrity App, Spark Educorp, LeaseKey
 
 ## Writing
 - [Google Play trader status: what to do before 1 February 2027](https://www.manishagrawal.com.np/blog/google-play-trader-status-address/): who must declare, what becomes public on 1 March 2027, how to declare in Play Console, and options for keeping a home address private
 - [Connect a .com.np domain to Vercel with Cloudflare DNS (2026)](https://www.manishagrawal.com.np/blog/com-np-domain-vercel-cloudflare/): register.com.np nameservers, current Vercel DNS records kept DNS-only, www primary with 308 apex redirect, SSL checks, null SPF/DMARC, Google Search Console, Bing Webmaster Tools, Vercel Web Analytics
+- [Blog RSS feed](https://www.manishagrawal.com.np/blog/feed.xml)

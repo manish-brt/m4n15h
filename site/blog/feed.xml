@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Manish Agrawal · Blog</title>
+    <link>https://www.manishagrawal.com.np/blog/</link>
+    <description>Practical guides from Manish Agrawal, a Senior Mobile &amp; Software Developer: deployment, domains, Android, cross-platform and full-stack web, written from real projects.</description>
+    <language>en</language>
+    <lastBuildDate>Mon, 21 Dec 2026 17:00:00 +0545</lastBuildDate>
+    <atom:link href="https://www.manishagrawal.com.np/blog/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Google Play Will Show Your Address and Phone Number: What to Do Before 1 February 2027</title>
+      <link>https://www.manishagrawal.com.np/blog/google-play-trader-status-address/</link>
+      <guid isPermaLink="true">https://www.manishagrawal.com.np/blog/google-play-trader-status-address/</guid>
+      <pubDate>Mon, 21 Dec 2026 17:00:00 +0545</pubDate>
+      <description>Every Google Play developer must declare trader or non-trader by 1 February 2027. Who counts as a trader, what becomes public on 1 March, how to declare, and how to keep your home address private, with official sources.</description>
+    </item>
+    <item>
+      <title>Connect a .com.np Domain to Vercel with Cloudflare DNS (2026 Guide)</title>
+      <link>https://www.manishagrawal.com.np/blog/com-np-domain-vercel-cloudflare/</link>
+      <guid isPermaLink="true">https://www.manishagrawal.com.np/blog/com-np-domain-vercel-cloudflare/</guid>
+      <pubDate>Mon, 30 Nov 2026 09:00:00 +0545</pubDate>
+      <description>Step-by-step 2026 guide to pointing a free .com.np domain at Vercel using Cloudflare DNS: register.com.np nameservers, exact records, www vs apex, SSL, redirect loops, Search Console, Bing and analytics.</description>
+    </item>
+  </channel>
+</rss>
