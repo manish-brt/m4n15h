@@ -11,6 +11,7 @@
     gh: '<a href="https://github.com/manish-brt" target="_blank" rel="noopener">github.com/manish-brt</a>',
     li: '<a href="https://www.linkedin.com/in/manish-agrawal/" target="_blank" rel="noopener">LinkedIn</a>',
     so: '<a href="https://stackoverflow.com/users/12272522/manish" target="_blank" rel="noopener">Stack Overflow</a>',
+    x: '<a href="https://x.com/manish_brt" target="_blank" rel="noopener">X (@manish_brt)</a>',
     saral: '<a href="https://play.google.com/store/apps/details?id=com.saral.application&hl=en_IN" target="_blank" rel="noopener">Saral on Google Play</a>',
     pbA: '<a href="https://play.google.com/store/apps/details?id=org.plasticbank.app" target="_blank" rel="noopener">Android</a>',
     pbI: '<a href="https://apps.apple.com/us/app/plasticbank/id1293745049" target="_blank" rel="noopener">iOS</a>',
@@ -37,10 +38,10 @@
     { k: ['education', 'degree', 'college', 'university', 'study', 'studied', 'mnnit', 'btech', 'cpi', 'graduate'], a: `Manish holds a Bachelor's in Electronics and Communication Engineering from Motilal Nehru National Institute of Technology (MNNIT), Allahabad, India (Jun 2014 – Aug 2018), with a CPI of 7.29.` },
     { k: ['achievements', 'awards', 'award', 'sat', 'compex', 'scholarship', 'employee', 'month', 'recognition'], a: `Achievements:\n• 10K+ DAU and 1M+ downloads — Saral Android App, Advantium Technologies (May 2024)\n• Most Promising Employee of the Month — Fi Ellements (Sep 2018)\n• Qualified the COMPEX exam held by the Embassy of India (2014) — scholarship\n• SAT II score 2040/2400 (May 2014), qualifying under the DASA scheme` },
     { k: ['available', 'availability', 'freelance', 'parttime', 'part', 'fulltime', 'contract', 'job', 'open', 'role', 'roles', 'opportunities', 'hiring', 'notice', 'join'], a: `Manish is open to freelance projects, part-time or contract work and full-time roles, and works remotely with teams across time zones. For start date, notice period and rates, please ask him directly at ${L.email}.` },
-    { k: ['contact', 'email', 'reach', 'hire', 'phone', 'whatsapp', 'call', 'number'], a: `You can reach Manish at ${L.email}, on ${L.wa} or ${L.wa2}, or by phone at +91 95654 08829 / +977 980 700 0251. He's also on ${L.li} and ${L.gh}. He's open to freelance, part-time and full-time roles; for rates, please ask him directly. His résumé (PDF) is linked in the hero and contact sections.` },
+    { k: ['contact', 'email', 'reach', 'hire', 'phone', 'whatsapp', 'call', 'number'], a: `You can reach Manish at ${L.email}, on ${L.wa} or ${L.wa2}, or by phone at +91 95654 08829 / +977 980 700 0251. He's also on ${L.li}, ${L.gh} and ${L.x}. He's open to freelance, part-time and full-time roles; for rates, please ask him directly. His résumé (PDF) is linked in the hero and contact sections.` },
     { k: ['resume', 'résumé', 'cv', 'pdf', 'download'], a: `You can download Manish's résumé (PDF) with the Résumé button in the hero or the contact section of this page.` },
     { k: ['location', 'based', 'from', 'live', 'country', 'relocate', 'timezone', 'zone', 'zones', 'address', 'remote', 'remotely'], a: `Manish works remotely with teams across time zones, and has worked with companies in Delhi, Gurugram and Kathmandu. He keeps his exact location private on this site. To discuss work arrangements, reach him at ${L.email}.` },
-    { k: ['github', 'linkedin', 'stackoverflow', 'stack', 'overflow', 'social', 'profiles', 'code', 'repos', 'open', 'source'], a: `Profiles: ${L.gh} · ${L.li} · ${L.so}` },
+    { k: ['github', 'linkedin', 'stackoverflow', 'stack', 'overflow', 'twitter', 'x', 'tweets', 'social', 'profiles', 'code', 'repos', 'open', 'source'], a: `Profiles: ${L.gh} · ${L.li} · ${L.so} · ${L.x}` },
     { k: ['blog', 'writing', 'articles', 'posts'], a: `Latest post: <a href="blog/google-play-trader-status-address/">Google Play will show your address: what to do before 1 February 2027</a>. Also: <a href="blog/com-np-domain-vercel-cloudflare/">Connect a .com.np domain to Vercel with Cloudflare DNS</a>. All posts are on the <a href="blog/">blog</a>, and his answers are on ${L.so}.` },
     { k: ['soft', 'communication', 'management', 'people', 'documentation', 'debugging', 'reviews'], a: `Soft skills on his resume: people management, excellent communication, mind-mapping, technical documentation and debugging. He has mentored a team of 3 and regularly conducts code reviews.` },
     // generic topics last: on a tie, the specific topic (Flutter, Android, soft skills…) wins
@@ -93,7 +94,7 @@
   const save = () => { try { localStorage.setItem(STORE, JSON.stringify(history.slice(-40))); } catch (e) {} };
 
   // Only these link targets are ever rendered as clickable.
-  const SAFE_URL = /^https:\/\/(www\.|app\.)?(github\.com|linkedin\.com|stackoverflow\.com|play\.google\.com|apps\.apple\.com|doctorhippo\.in|manishagrawal\.com\.np|snookbill\.com|myrentloop\.com|wa\.me)(\/|$)/;
+  const SAFE_URL = /^https:\/\/(www\.|app\.)?(github\.com|linkedin\.com|stackoverflow\.com|play\.google\.com|apps\.apple\.com|doctorhippo\.in|manishagrawal\.com\.np|snookbill\.com|myrentloop\.com|wa\.me|x\.com)(\/|$)/;
   const LOCAL_URL = /^(blog|work)\/([a-z0-9-]+\/)?$/;
   const SAFE_HREF = (u) => SAFE_URL.test(u) || LOCAL_URL.test(u) || /^mailto:manish\.agrawal\.np@gmail\.com(\?subject=[\w.!~*'()%-]*&body=[\w.!~*'()%-]*)?$/.test(u);
 

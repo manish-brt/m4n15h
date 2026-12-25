@@ -16,6 +16,7 @@
 - [GitHub](https://github.com/manish-brt)
 - [LinkedIn](https://www.linkedin.com/in/manish-agrawal/)
 - [Stack Overflow](https://stackoverflow.com/users/12272522/manish)
+- [X](https://x.com/manish_brt)
 
 ## Products
 - [SnookBill](https://snookbill.com): billing and club management for snooker and pool clubs, gaming zones and futsal courts in Nepal and India (Next.js, React, PostgreSQL, PWA). [Case study](https://www.manishagrawal.com.np/work/snookbill/)
