@@ -18,8 +18,8 @@
 
 Since May 2025 I design, build, ship and run my own SaaS products, from the database to the deploy.
 
-- **[SnookBill](https://snookbill.com)**: billing and club management for snooker and pool clubs, gaming zones and futsal courts in Nepal and India. Next.js, React, TypeScript, PostgreSQL and Prisma, as an installable PWA. [Case study](https://www.manishagrawal.com.np/work/snookbill/)
-- **[MyRentLoop](https://myrentloop.com)**: rent, meter and bill manager for landlords in Nepal, with owner and tenant apps. React, Vite, TypeScript and a Hono API on PostgreSQL, as an offline-first PWA. [Case study](https://www.manishagrawal.com.np/work/myrentloop/)
+- **[SnookBill](https://snookbill.com)**: billing and club management for snooker and pool clubs, gaming zones and futsal courts worldwide. Next.js, React, TypeScript, PostgreSQL and Prisma, as an installable PWA. [Case study](https://www.manishagrawal.com.np/work/snookbill/)
+- **[MyRentLoop](https://myrentloop.com)**: rent, meter and bill manager for landlords anywhere, with owner and tenant apps. React, Vite, TypeScript and a Hono API on PostgreSQL, as an offline-first PWA. [Case study](https://www.manishagrawal.com.np/work/myrentloop/)
 
 ## Shipped
 

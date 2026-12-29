@@ -19,8 +19,8 @@
 - [X](https://x.com/manish_brt)
 
 ## Products
-- [SnookBill](https://snookbill.com): billing and club management for snooker and pool clubs, gaming zones and futsal courts in Nepal and India (Next.js, React, PostgreSQL, PWA). [Case study](https://www.manishagrawal.com.np/work/snookbill/)
-- [MyRentLoop](https://myrentloop.com): rent, meter and bill manager for landlords in Nepal, with owner and tenant apps (React, Hono, PostgreSQL, offline-first PWA). [Case study](https://www.manishagrawal.com.np/work/myrentloop/)
+- [SnookBill](https://snookbill.com): billing and club management for snooker and pool clubs, gaming zones and futsal courts worldwide (Next.js, React, PostgreSQL, PWA). [Case study](https://www.manishagrawal.com.np/work/snookbill/)
+- [MyRentLoop](https://myrentloop.com): rent, meter and bill manager for landlords anywhere, with owner and tenant apps (React, Hono, PostgreSQL, offline-first PWA). [Case study](https://www.manishagrawal.com.np/work/myrentloop/)
 
 ## Selected client work
 - [Saral App](https://www.manishagrawal.com.np/work/saral-app/) (Android, Kotlin): 1M+ downloads, 10K+ daily active users
