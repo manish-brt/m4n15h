@@ -449,15 +449,15 @@
   const cform = $('#contact-form');
   if (cform) {
     cform.hidden = false;
-    const status = $('.cform__status', cform), btn = $('button', cform);
+    const status = $('.cform__status', cform), btn = $('button', cform), field = $('#cf-contact', cform);
     cform.addEventListener('submit', async (e) => {
       e.preventDefault();
       const f = new FormData(cform), contact = String(f.get('contact')).trim();
       const digits = contact.replace(/\D/g, '').length;
       if (!(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact) || (/^\+?[\d\s().-]+$/.test(contact) && digits >= 7 && digits <= 15))) {
-        status.textContent = 'Please enter a valid email or phone number.'; return;
+        status.textContent = 'Please enter a valid email or phone number.'; field.setAttribute('aria-invalid', 'true'); return;
       }
-      btn.disabled = true; status.textContent = 'Sending…';
+      field.removeAttribute('aria-invalid'); btn.disabled = true; status.textContent = 'Sending…';
       try {
         const res = await fetch(CONTACT_ENDPOINT, { method: 'POST', signal: AbortSignal.timeout?.(15000), body: new URLSearchParams({ contact, message: String(f.get('message')), hp: String(f.get('hp')), page: location.pathname + location.search }) });
         if (!(await res.json()).ok) throw new Error('not ok');

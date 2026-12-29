@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://gateway.umami.is; object-src 'none'; base-uri 'self'; form-action 'none'; upgrade-insecure-requests" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <title>MyRentLoop: rent and bill manager · Manish Agrawal</title>
-  <meta name="description" content="MyRentLoop is a rent, meter and bill manager for landlords in Nepal. It is my own SaaS product: I design, build and run it." />
+  <title>MyRentLoop: Rent and Bill Manager for Landlords</title>
+  <meta name="description" content="Rent, meter and bill manager for landlords in Nepal, with owner and tenant apps. An offline-first PWA that I design, build and run." />
   <meta name="author" content="Manish Agrawal" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
   <meta name="theme-color" content="#f3f4f7" />
@@ -33,61 +33,62 @@
   <link rel="preload" href="../../fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="../../blog/blog.css?v=202612251900" />
   <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Article",
-      "@id": "https://www.manishagrawal.com.np/work/myrentloop/#article",
-      "headline": "MyRentLoop: rent and bill manager",
-      "description": "MyRentLoop is a rent, meter and bill manager for landlords in Nepal. It is my own SaaS product: I design, build and run it.",
-      "image": "https://www.manishagrawal.com.np/assets/og-myrentloop.jpg",
-      "datePublished": "2026-12-25T12:00:00+05:45",
-      "dateModified": "2026-12-25T12:00:00+05:45",
-      "inLanguage": "en",
-      "mainEntityOfPage": "https://www.manishagrawal.com.np/work/myrentloop/",
-      "author": {
-        "@type": "Person",
-        "@id": "https://www.manishagrawal.com.np/#person",
-        "name": "Manish Agrawal",
-        "url": "https://www.manishagrawal.com.np/"
-      },
-      "publisher": {
-        "@type": "Person",
-        "@id": "https://www.manishagrawal.com.np/#person",
-        "name": "Manish Agrawal",
-        "url": "https://www.manishagrawal.com.np/"
-      },
-      "about": {
-        "@type": "SoftwareApplication",
-        "name": "MyRentLoop",
-        "url": "https://myrentloop.com"
-      }
-    },
-    {
-      "@type": "BreadcrumbList",
-      "itemListElement": [
-        {
-          "@type": "ListItem",
-          "position": 1,
-          "name": "Home",
-          "item": "https://www.manishagrawal.com.np/"
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Article",
+        "@id": "https://www.manishagrawal.com.np/work/myrentloop/#article",
+        "headline": "MyRentLoop: rent and bill manager",
+        "description": "MyRentLoop is a rent, meter and bill manager for landlords in Nepal. It is my own SaaS product: I design, build and run it.",
+        "image": "https://www.manishagrawal.com.np/assets/og-myrentloop.jpg",
+        "datePublished": "2026-12-25T12:00:00+05:45",
+        "dateModified": "2026-12-25T12:00:00+05:45",
+        "inLanguage": "en",
+        "mainEntityOfPage": "https://www.manishagrawal.com.np/work/myrentloop/",
+        "author": {
+          "@type": "Person",
+          "@id": "https://www.manishagrawal.com.np/#person",
+          "name": "Manish Agrawal",
+          "url": "https://www.manishagrawal.com.np/"
         },
-        {
-          "@type": "ListItem",
-          "position": 2,
-          "name": "Work",
-          "item": "https://www.manishagrawal.com.np/#work"
+        "publisher": {
+          "@type": "Person",
+          "@id": "https://www.manishagrawal.com.np/#person",
+          "name": "Manish Agrawal",
+          "url": "https://www.manishagrawal.com.np/"
         },
-        {
-          "@type": "ListItem",
-          "position": 3,
-          "name": "MyRentLoop"
+        "about": {
+          "@type": "SoftwareApplication",
+          "name": "MyRentLoop",
+          "url": "https://myrentloop.com",
+          "@id": "https://www.manishagrawal.com.np/#myrentloop"
         }
-      ]
-    }
-  ]
-}
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://www.manishagrawal.com.np/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Work",
+            "item": "https://www.manishagrawal.com.np/#work"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "MyRentLoop"
+          }
+        ]
+      }
+    ]
+  }
   </script>
 </head>
 <body>
@@ -111,7 +112,7 @@
         <h1>MyRentLoop: rent, meter and bills <em>for landlords</em></h1>
         <p class="dek">My own SaaS product for landlords in Nepal. Meter readings become bills, and bills become WhatsApp messages and paid rent.</p>
         <div class="meta mono">
-          <img src="../../assets/work/rentloop-icon.svg" alt="MyRentLoop logo" width="56" height="56" loading="lazy" decoding="async" />
+          <img src="../../assets/work/rentloop-icon.svg" alt="MyRentLoop logo" width="56" height="56" decoding="async" />
           <b>Own product, end to end</b>
           <span>Live at myrentloop.com</span>
           <span>Web, PWA</span>
@@ -163,6 +164,7 @@
         </ul>
 
         <div class="note" id="help">
+          <p><b>More case studies:</b> <a href="../saral-app/">Saral App</a> · <a href="../plastic-bank/">Plastic Bank</a> · <a href="../snookbill/">SnookBill</a></p>
           <p><b>Need an app or a developer?</b> <a href="https://wa.me/919565408829?text=Hi%20Manish%2C%20I%20read%20your%20MyRentLoop%20case%20study%20and%20want%20to%20talk%20about%20" target="_blank" rel="noopener noreferrer">Message me on WhatsApp</a> or use the <a href="../../#contact">contact section</a>.</p>
         </div>
       </div>
